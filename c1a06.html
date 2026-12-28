@@ -2,7 +2,7 @@
 <html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>六、小路｜一上國語</title>
 <meta name="claude:search" content="國小一年級國語第六課小路的注音學習網頁。可認生字、練筆順、配詞語、造句子、聽故事，並做四關的互動評量與錄音造句。">
-<link href="https://fonts.googleapis.com/css2?family=Huninn&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Iansui&family=Huninn&display=swap" rel="stylesheet">
 <style>*{box-sizing:border-box}html,body{margin:0}
 body{font-family:Huninn,"Noto Sans TC",system-ui,sans-serif;color:#3b3226}
 .bg{position:fixed;inset:0;z-index:-1}.bg svg{width:100%;height:100%;display:block}
@@ -52,6 +52,40 @@ audio{max-width:80vw;height:32px}
 .ghost{position:fixed;z-index:200;pointer-events:none;transform:translate(-50%,-50%);font:inherit;font-size:30px;background:#ffe79a;border:2px solid #8a6a45;border-radius:14px;padding:0 .4em}
 .chars button{min-width:1.6em;padding:.1em;font-size:1.25em}
 .glyph svg{width:min(32vh,11em);height:min(32vh,11em);display:block;margin:auto;background:#fff;border:2px solid #8a6a45;border-radius:14px}
+.plus{position:fixed;left:50%;top:38%;z-index:150;pointer-events:none;font-size:56px;font-weight:700;color:#e0552f;text-shadow:0 0 6px #fff,0 0 12px #fff;animation:up 1.3s ease-out forwards}
+@keyframes up{0%{transform:translate(-50%,20px) scale(.6);opacity:0}25%{transform:translate(-50%,0) scale(1.15);opacity:1}100%{transform:translate(-50%,-70px);opacity:0}}
+#app button.recording{background:#ffd2cc;border-color:#d0342c;animation:blink 1s infinite}@keyframes blink{50%{box-shadow:0 0 0 .4em rgba(208,52,44,.35)}}
+.wave{width:min(100%,11em);height:2.4em;visibility:hidden;background:#fff;border:2px solid #8a6a45;border-radius:14px}.wave.live{visibility:visible}
+
+/* 單一畫面、零捲動、不跳動 */
+body,button,a.btn{font-family:Iansui,Huninn,"Noto Sans TC",sans-serif}
+html,body{width:100%;height:100dvh;overflow:hidden}
+body{display:grid!important;grid-template-rows:auto minmax(0,1fr)}
+#app{overflow:hidden!important;min-height:0;height:100%}
+button,a.btn,svg.pad{user-select:none;-webkit-user-select:none;touch-action:manipulation}svg.pad{touch-action:none}
+#app button,#bar button,#bar a{min-height:48px;min-width:48px}
+#app button.balloon:active{transform:none}
+.z{font-size:.37em}
+svg.pad{width:calc(min(82vw,38dvh)*var(--m,1));height:calc(min(82vw,38dvh)*var(--m,1))}
+svg.pic{width:calc(min(88vw,52dvh)*var(--m,1))}
+.glyph svg{width:calc(min(60vw,34dvh)*var(--m,1));height:calc(min(60vw,34dvh)*var(--m,1))}
+@media(orientation:landscape){svg.pad{width:calc(min(42vw,62dvh)*var(--m,1));height:calc(min(42vw,62dvh)*var(--m,1))}svg.pic{width:calc(min(44vw,82dvh)*var(--m,1))}.glyph svg{width:calc(min(36vw,50dvh)*var(--m,1));height:calc(min(36vw,50dvh)*var(--m,1))}.split>.col{max-width:56%;flex:1}}
+#score{display:inline-flex;align-items:center;justify-content:center;min-width:7em;font-size:1.35em;font-weight:700;color:#b8402f;background:#fff6c8;border:3px solid #e0a800;border-radius:14px;padding:0 .4em}
+.match{position:relative;display:grid;grid-template-columns:1fr 1fr;column-gap:4em;row-gap:.35em;width:min(30em,100%)}
+.match button{min-height:2.2em}.match .bpm{font-size:1.8em}.match svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.bad{display:inline-block;background:#ffd0c4;color:#b8201a;border-bottom:3px solid #b8201a;border-radius:4px}
+.result{min-height:7em;max-width:30em}
+@media(orientation:landscape){.match{grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:auto auto;grid-auto-flow:column;column-gap:.6em;row-gap:2.2em;width:min(40em,100%)}.match .bpm{font-size:1.6em}}
+/* 橫放手機：選單縮成一列，內容區加大 */
+@media(max-height:500px){body{gap:2px;padding:2px}#bar{flex-wrap:nowrap!important;font-size:min(15px,1.75vw)!important;gap:2px!important}#bar button,#bar a{min-width:0;min-height:40px;padding:0 .2em;white-space:nowrap}#score{min-width:5em;font-size:1.1em}
+#app{padding:2px 6px;gap:2px!important}#app button{min-height:30px;min-width:30px;box-shadow:none}.center.big,.grid button,.say,.result,.card{min-height:0!important}.text{line-height:1.45}audio{height:24px}.wave{height:1.6em}.match{row-gap:14px}.match button{min-height:30px}.match .bpm{font-size:1.3em}
+svg.pad{width:calc(68dvh*var(--m,1));height:calc(68dvh*var(--m,1))}.glyph svg{width:calc(52dvh*var(--m,1));height:calc(52dvh*var(--m,1))}svg.pic{width:calc(36vw*var(--m,1))}}
+@media(max-width:500px){#bar{font-size:15px!important;gap:3px!important}#bar button,#bar a{min-width:0;padding:0 .25em}.ln{line-height:1.55}}
+.grid.long{grid-template-columns:1fr;width:min(100%,30em)}.grid.long button{min-height:2em;border-radius:14px}
+.nw{white-space:nowrap;display:inline-block}.grid.long button{white-space:nowrap}.split .grid.long button{white-space:normal}.center.big{text-wrap:balance}
+#app .match.long{grid-template-columns:1fr 1fr!important;grid-template-rows:none!important;grid-auto-flow:row!important;row-gap:.4em!important;column-gap:3em!important;width:min(100%,34em)}
+.gap{display:inline-block;width:2em}
+.center.big{display:block!important;text-align:center}
 </style></head><body>
 <header id="bar"></header><main id="app" class="paper" aria-live="polite"></main>
 <script>const D={"一":"ㄧ","三":"ㄙㄢ","上":"ㄕㄤˋ","下":"ㄒㄧㄚˋ","不":"ㄅㄨˋ","並":"ㄅㄧㄥˋ","中":"ㄓㄨㄥ","主":"ㄓㄨˇ","之":"ㄓ","也":"ㄧㄝˇ","乾":"ㄍㄢ","了":"˙ㄌㄜ","事":"ㄕˋ","二":"ㄦˋ","互":"ㄏㄨˋ","五":"ㄨˇ","亮":"ㄌㄧㄤˋ","人":"ㄖㄣˊ","什":"ㄕㄣˊ","仔":"ㄗˇ","他":"ㄊㄚ","以":"ㄧˇ","件":"ㄐㄧㄢˋ","休":"ㄒㄧㄡ","估":"ㄍㄨ","位":"ㄨㄟˋ","住":"ㄓㄨˋ","你":"ㄋㄧˇ","併":"ㄅㄧㄥˋ","來":"ㄌㄞˊ","例":"ㄌㄧˋ","依":"ㄧ","個":"ㄍㄜˋ","們":"˙ㄇㄣ","倒":"ㄉㄠˇ","做":"ㄗㄨㄛˋ","停":"ㄊㄧㄥˊ","備":"ㄅㄟˋ","像":"ㄒㄧㄤˋ","先":"ㄒㄧㄢ","克":"ㄎㄜˋ","入":"ㄖㄨˋ","內":"ㄋㄟˋ","兩":"ㄌㄧㄤˇ","公":"ㄍㄨㄥ","六":"ㄌㄧㄡˋ","共":"ㄍㄨㄥˋ","再":"ㄗㄞˋ","冒":"ㄇㄠˋ","出":"ㄔㄨ","分":"ㄈㄣ","切":"ㄑㄧㄝˋ","列":"ㄌㄧㄝˋ","判":"ㄆㄢˋ","別":"ㄅㄧㄝˊ","到":"ㄉㄠˋ","刷":"ㄕㄨㄚ","前":"ㄑㄧㄢˊ","剛":"ㄍㄤ","創":"ㄔㄨㄤˋ","加":"ㄐㄧㄚ","助":"ㄓㄨˋ","動":"ㄉㄨㄥˋ","化":"ㄏㄨㄚˋ","千":"ㄑㄧㄢ","卡":"ㄎㄚˇ","原":"ㄩㄢˊ","去":"ㄑㄩˋ","又":"ㄧㄡˋ","友":"ㄧㄡˇ","取":"ㄑㄩˇ","口":"ㄎㄡˇ","句":"ㄐㄩˋ","只":"ㄓˇ","叫":"ㄐㄧㄠˋ","可":"ㄎㄜˇ","右":"ㄧㄡˋ","吃":"ㄔ","合":"ㄏㄜˊ","同":"ㄊㄨㄥˊ","名":"ㄇㄧㄥˊ","向":"ㄒㄧㄤˋ","吧":"˙ㄅㄚ","含":"ㄏㄢˊ","吵":"ㄔㄠˇ","吹":"ㄔㄨㄟ","和":"ㄏㄢˋ","哇":"ㄨㄚ","哥":"ㄍㄜ","哪":"ㄋㄚˇ","唱":"ㄔㄤˋ","唸":"ㄋㄧㄢˋ","問":"ㄨㄣˋ","喔":"ㄛ","喜":"ㄒㄧˇ","喝":"ㄏㄜ","單":"ㄉㄢ","嘆":"ㄊㄢˋ","嘴":"ㄗㄨㄟˇ","四":"ㄙˋ","回":"ㄏㄨㄟˊ","因":"ㄧㄣ","困":"ㄎㄨㄣˋ","國":"ㄍㄨㄛˊ","園":"ㄩㄢˊ","圖":"ㄊㄨˊ","土":"ㄊㄨˇ","在":"ㄗㄞˋ","地":"ㄉㄧˋ","坐":"ㄗㄨㄛˋ","型":"ㄒㄧㄥˊ","基":"ㄐㄧ","填":"ㄊㄧㄢˊ","境":"ㄐㄧㄥˋ","多":"ㄉㄨㄛ","大":"ㄉㄚˋ","天":"ㄊㄧㄢ","太":"ㄊㄞˋ","奶":"ㄋㄞˇ","她":"ㄊㄚ","好":"ㄏㄠˇ","妹":"ㄇㄟˋ","始":"ㄕˇ","姐":"ㄐㄧㄝˇ","媽":"ㄇㄚ","子":"˙ㄗ","字":"ㄗˋ","學":"ㄒㄩㄝˊ","它":"ㄊㄚ","安":"ㄢ","完":"ㄨㄢˊ","定":"ㄉㄧㄥˋ","家":"ㄐㄧㄚ","容":"ㄖㄨㄥˊ","寫":"ㄒㄧㄝˇ","對":"ㄉㄨㄟˋ","小":"ㄒㄧㄠˇ","少":"ㄕㄠˇ","就":"ㄐㄧㄡˋ","層":"ㄘㄥˊ","山":"ㄕㄢ","左":"ㄗㄨㄛˇ","己":"ㄐㄧˇ","巴":"ㄅㄚ","師":"ㄕ","帶":"ㄉㄞˋ","常":"ㄔㄤˊ","帽":"ㄇㄠˋ","幫":"ㄅㄤ","年":"ㄋㄧㄢˊ","幾":"ㄐㄧˇ","床":"ㄔㄨㄤˊ","序":"ㄒㄩˋ","座":"ㄗㄨㄛˋ","式":"ㄕˋ","引":"ㄧㄣˇ","弟":"ㄉㄧˋ","彎":"ㄨㄢ","彳":"ㄔˋ","很":"ㄏㄣˇ","後":"ㄏㄡˋ","得":"˙ㄉㄜ","從":"ㄘㄨㄥˊ","忘":"ㄨㄤˋ","忙":"ㄇㄤˊ","快":"ㄎㄨㄞˋ","怎":"ㄗㄣˇ","怕":"ㄆㄚˋ","思":"ㄙ","恆":"ㄏㄥˊ","息":"ㄒㄧˊ","情":"ㄑㄧㄥˊ","想":"ㄒㄧㄤˇ","愈":"ㄩˋ","意":"ㄧˋ","愛":"ㄞˋ","慢":"ㄇㄢˋ","懂":"ㄉㄨㄥˇ","成":"ㄔㄥˊ","我":"ㄨㄛˇ","或":"ㄏㄨㄛˋ","戰":"ㄓㄢˋ","所":"ㄙㄨㄛˇ","手":"ㄕㄡˇ","才":"ㄘㄞˊ","打":"ㄉㄚˇ","扶":"ㄈㄨˊ","找":"ㄓㄠˇ","把":"ㄅㄚˇ","抓":"ㄓㄨㄚ","折":"ㄓㄜˊ","拍":"ㄆㄞ","指":"ㄓˇ","按":"ㄢˋ","挑":"ㄊㄧㄠˇ","捺":"ㄋㄚˋ","掃":"ㄙㄠˇ","排":"ㄆㄞˊ","接":"ㄐㄧㄝ","推":"ㄊㄨㄟ","提":"ㄊㄧˊ","換":"ㄏㄨㄢˋ","摺":"ㄓㄜˊ","撇":"ㄆㄧㄝˇ","撿":"ㄐㄧㄢˇ","擇":"ㄗㄜˊ","據":"ㄐㄩˋ","改":"ㄍㄞˇ","放":"ㄈㄤˋ","故":"ㄍㄨˋ","散":"ㄙㄢˋ","整":"ㄓㄥˇ","數":"ㄕㄨˋ","文":"ㄨㄣˊ","新":"ㄒㄧㄣ","斷":"ㄉㄨㄢˋ","方":"ㄈㄤ","旁":"ㄆㄤˊ","旗":"ㄑㄧˊ","旨":"ㄓˇ","早":"ㄗㄠˇ","明":"ㄇㄧㄥˊ","星":"ㄒㄧㄥ","是":"ㄕˋ","時":"ㄕˊ","景":"ㄐㄧㄥˇ","曲":"ㄑㄩ","更":"ㄍㄥˋ","書":"ㄕㄨ","最":"ㄗㄨㄟˋ","會":"ㄏㄨㄟˋ","月":"ㄩㄝˋ","有":"ㄧㄡˇ","朋":"ㄆㄥˊ","服":"ㄈㄨˊ","期":"ㄑㄧˊ","木":"ㄇㄨˋ","本":"ㄅㄣˇ","朵":"ㄉㄨㄛˇ","東":"ㄉㄨㄥ","板":"ㄅㄢˇ","果":"ㄍㄨㄛˇ","某":"ㄇㄡˇ","校":"ㄒㄧㄠˋ","格":"ㄍㄜˊ","案":"ㄢˋ","桌":"ㄓㄨㄛ","棒":"ㄅㄤˋ","植":"ㄓˊ","楚":"ㄔㄨˇ","樂":"ㄌㄜˋ","標":"ㄅㄧㄠ","樣":"ㄧㄤˋ","樹":"ㄕㄨˋ","橫":"ㄏㄥˊ","次":"ㄘˋ","歌":"ㄍㄜ","歡":"ㄏㄨㄢ","止":"ㄓˇ","正":"ㄓㄥˋ","步":"ㄅㄨˋ","段":"ㄉㄨㄢˋ","殼":"ㄎㄜˊ","每":"ㄇㄟˇ","比":"ㄅㄧˇ","水":"ㄕㄨㄟˇ","汁":"ㄓ","沒":"ㄇㄟˊ","河":"ㄏㄜˊ","法":"ㄈㄚˇ","注":"ㄓㄨˋ","洗":"ㄒㄧˇ","淡":"ㄉㄢˋ","淨":"ㄐㄧㄥˋ","清":"ㄑㄧㄥ","準":"ㄓㄨㄣˇ","滿":"ㄇㄢˇ","漂":"ㄆㄧㄠˋ","為":"ㄨㄟˋ","照":"ㄓㄠˋ","爬":"ㄆㄚˊ","爸":"ㄅㄚˋ","片":"ㄆㄧㄢˋ","版":"ㄅㄢˇ","牙":"ㄧㄚˊ","牛":"ㄋㄧㄡˊ","牠":"ㄊㄚ","物":"ㄨˋ","玩":"ㄨㄢˊ","現":"ㄒㄧㄢˋ","理":"ㄌㄧˇ","瓢":"ㄆㄧㄠˊ","瓣":"ㄅㄢˋ","甜":"ㄊㄧㄢˊ","生":"ㄕㄥ","用":"ㄩㄥˋ","由":"ㄧㄡˊ","畫":"ㄏㄨㄚˋ","異":"ㄧˋ","當":"ㄉㄤ","疊":"ㄉㄧㄝˊ","發":"ㄈㄚ","白":"ㄅㄞˊ","的":"˙ㄉㄜ","目":"ㄇㄨˋ","直":"ㄓˊ","相":"ㄒㄧㄤ","看":"ㄎㄢˋ","短":"ㄉㄨㄢˇ","石":"ㄕˊ","破":"ㄆㄛˋ","碗":"ㄨㄢˇ","確":"ㄑㄩㄝˋ","示":"ㄕˋ","秋":"ㄑㄧㄡ","稱":"ㄔㄥ","窕":"ㄊㄧㄠˇ","章":"ㄓㄤ","端":"ㄉㄨㄢ","笑":"ㄒㄧㄠˋ","符":"ㄈㄨˊ","第":"ㄉㄧˋ","筆":"ㄅㄧˇ","答":"ㄉㄚˊ","篇":"ㄆㄧㄢ","糸":"ㄇㄧˋ","紅":"ㄏㄨㄥˊ","級":"ㄐㄧˊ","細":"ㄒㄧˋ","給":"ㄍㄟˇ","網":"ㄨㄤˇ","練":"ㄌㄧㄢˋ","繪":"ㄏㄨㄟˋ","缺":"ㄑㄩㄝ","置":"ㄓˋ","習":"ㄒㄧˊ","老":"ㄌㄠˇ","聞":"ㄨㄣˊ","聲":"ㄕㄥ","聽":"ㄊㄧㄥ","能":"ㄋㄥˊ","腳":"ㄐㄧㄠˇ","臉":"ㄌㄧㄢˇ","自":"ㄗˋ","與":"ㄩˇ","興":"ㄒㄧㄥˋ","舌":"ㄕㄜˊ","舒":"ㄕㄨ","船":"ㄔㄨㄢˊ","色":"ㄙㄜˋ","艸":"ㄘㄠˇ","花":"ㄏㄨㄚ","草":"ㄘㄠˇ","落":"ㄌㄨㄛˋ","葉":"ㄧㄝˋ","著":"˙ㄓㄜ","蘋":"ㄆㄧㄥˊ","處":"ㄔㄨˋ","號":"ㄏㄠˋ","蛇":"ㄕㄜˊ","蝸":"ㄍㄨㄚ","螞":"ㄇㄚˇ","蟲":"ㄔㄨㄥˊ","蟻":"ㄧˇ","衣":"ㄧ","表":"ㄅㄧㄠˇ","被":"ㄅㄟˋ","裡":"ㄌㄧˇ","西":"ㄒㄧ","要":"ㄧㄠˋ","見":"ㄐㄧㄢˋ","解":"ㄐㄧㄝˇ","言":"ㄧㄢˊ","訊":"ㄒㄩㄣˋ","訝":"ㄧㄚˋ","評":"ㄆㄧㄥˊ","詞":"ㄘˊ","試":"ㄕˋ","詮":"ㄑㄩㄢˊ","話":"ㄏㄨㄚˋ","認":"ㄖㄣˋ","語":"ㄩˇ","說":"ㄕㄨㄛ","誰":"ㄕㄟˊ","課":"ㄎㄜˋ","調":"ㄉㄧㄠˋ","請":"ㄑㄧㄥˇ","論":"ㄌㄨㄣˋ","謂":"ㄨㄟˋ","講":"ㄐㄧㄤˇ","識":"ㄕˋ","讀":"ㄉㄨˊ","變":"ㄅㄧㄢˋ","讓":"ㄖㄤˋ","豎":"ㄕㄨˋ","貓":"ㄇㄠ","走":"ㄗㄡˇ","起":"ㄑㄧˇ","足":"ㄗㄨˊ","跌":"ㄉㄧㄝˊ","跑":"ㄆㄠˇ","路":"ㄌㄨˋ","蹲":"ㄉㄨㄣ","車":"ㄔㄜ","較":"ㄐㄧㄠˋ","輕":"ㄑㄧㄥ","輛":"ㄌㄧㄤˋ","近":"ㄐㄧㄣˋ","逗":"ㄉㄡˋ","這":"ㄓㄜˋ","通":"ㄊㄨㄥ","造":"ㄗㄠˋ","進":"ㄐㄧㄣˋ","過":"ㄍㄨㄛˋ","遠":"ㄩㄢˇ","適":"ㄕˋ","選":"ㄒㄩㄢˇ","還":"ㄏㄞˊ","邊":"ㄅㄧㄢ","邑":"ㄧˋ","那":"ㄋㄚˋ","部":"ㄅㄨˋ","都":"ㄉㄡ","配":"ㄆㄟˋ","釋":"ㄕˋ","重":"ㄔㄨㄥˊ","量":"ㄌㄧㄤˊ","鈕":"ㄋㄧㄡˇ","鉤":"ㄍㄡ","錄":"ㄌㄨˋ","錯":"ㄘㄨㄛˋ","長":"ㄔㄤˊ","門":"ㄇㄣˊ","開":"ㄎㄞ","間":"ㄐㄧㄢ","閱":"ㄩㄝˋ","關":"ㄍㄨㄢ","陽":"ㄧㄤˊ","隻":"ㄓ","難":"ㄋㄢˊ","雨":"ㄩˇ","雪":"ㄒㄩㄝˇ","雲":"ㄩㄣˊ","需":"ㄒㄩ","靠":"ㄎㄠˋ","面":"ㄇㄧㄢˋ","音":"ㄧㄣ","頁":"ㄧㄝˋ","順":"ㄕㄨㄣˋ","頓":"ㄉㄨㄣˋ","頭":"ㄊㄡˊ","題":"ㄊㄧˊ","顏":"ㄧㄢˊ","風":"ㄈㄥ","飛":"ㄈㄟ","餐":"ㄘㄢ","首":"ㄕㄡˇ","香":"ㄒㄧㄤ","馬":"ㄇㄚˇ","驚":"ㄐㄧㄥ","骨":"ㄍㄨ","高":"ㄍㄠ","麥":"ㄇㄞˋ","麼":"˙ㄇㄜ","黃":"ㄏㄨㄤˊ","黑":"ㄏㄟ","點":"ㄉㄧㄢˇ","鼻":"ㄅㄧˊ"};
@@ -59,6 +93,10 @@ Object.assign(D,{"丟":"ㄉㄧㄡ","交":"ㄐㄧㄠ","低":"ㄉㄧ","作":"ㄗ�
 for(const[k,v]of Object.entries({"句":"ㄐㄩˋ","逗":"ㄉㄡˋ","放":"ㄈㄤˋ","格":"ㄍㄜˊ","鈴":"ㄌㄧㄥˊ","魚":"ㄩˊ","游":"ㄧㄡˊ","煮":"ㄓㄨˇ","飯":"ㄈㄢˋ","騎":"ㄑㄧˊ","渴":"ㄎㄜˇ","床":"ㄔㄨㄤˊ","刷":"ㄕㄨㄚ","橋":"ㄑㄧㄠˊ","響":"ㄒㄧㄤˇ","聲":"ㄕㄥ","玩":"ㄨㄢˊ","聽":"ㄊㄧㄥ","熱":"ㄖㄜˋ","葉":"ㄧㄝˋ","洗":"ㄒㄧˇ","符":"ㄈㄨˊ","號":"ㄏㄠˋ","認":"ㄖㄣˋ","識":"ㄕˋ","考":"ㄎㄠˇ","引":"ㄧㄣˇ","冒":"ㄇㄠˋ","頓":"ㄉㄨㄣˋ","驚":"ㄐㄧㄥ","訝":"ㄧㄚˋ","複":"ㄈㄨˋ","習":"ㄒㄧˊ","黃":"ㄏㄨㄤˊ","嘆":"ㄊㄢˋ","包":"ㄅㄠ","起":"ㄑㄧˇ","笑":"ㄒㄧㄠˋ","狗":"ㄍㄡˇ","牠":"ㄊㄚ","晚":"ㄨㄢˇ","亮":"ㄌㄧㄤˋ","氣":"ㄑㄧˋ","鈕":"ㄋㄧㄡˇ","卡":"ㄎㄚˇ","錯":"ㄘㄨㄛˋ","案":"ㄢˋ"}))D[k]??=v;
 for(const[k,v]of Object.entries({"臥": "ㄨㄛˋ", "鉤": "ㄍㄡ", "頓": "ㄉㄨㄣˋ", "挑": "ㄊㄧㄠˇ", "撇": "ㄆㄧㄝˇ", "曲": "ㄑㄩ", "彎": "ㄨㄢ", "捺": "ㄋㄚˋ", "斜": "ㄒㄧㄝˊ"}))D[k]??=v;
 Object.assign(D,{"佐":"ㄗㄨㄛˇ","候":"ㄏㄡˋ","充":"ㄔㄨㄥ","全":"ㄑㄩㄢˊ","其":"ㄑㄧˊ","剁":"ㄉㄨㄛˋ","叢":"ㄘㄨㄥˊ","娜":"ㄋㄚˋ","存":"ㄘㄨㄣˊ","專":"ㄓㄨㄢ","尚":"ㄕㄤˋ","屋":"ㄨ","工":"ㄍㄨㄥ","廚":"ㄔㄨˊ","影":"ㄧㄥˇ","往":"ㄨㄤˇ","徒":"ㄊㄨˊ","微":"ㄨㄟ","忽":"ㄏㄨ","悅":"ㄩㄝˋ","應":"ㄧㄥ","投":"ㄊㄡˊ","拖":"ㄊㄨㄛ","招":"ㄓㄠ","捲":"ㄐㄩㄢˇ","揮":"ㄏㄨㄟ","撒":"ㄙㄚ","操":"ㄘㄠ","替":"ㄊㄧˋ","枝":"ㄓ","染":"ㄖㄢˇ","江":"ㄐㄧㄤ","油":"ㄧㄡˊ","流":"ㄌㄧㄡˊ","浮":"ㄈㄨˊ","測":"ㄘㄜˋ","滴":"ㄉㄧ","然":"ㄖㄢˊ","燈":"ㄉㄥ","王":"ㄨㄤˊ","百":"ㄅㄞˇ","盡":"ㄐㄧㄣˇ","眾":"ㄓㄨㄥˋ","稅":"ㄕㄨㄟˋ","等":"ㄉㄥˇ","縱":"ㄗㄨㄥˋ","總":"ㄗㄨㄥˇ","繼":"ㄐㄧˋ","續":"ㄒㄩˋ","脫":"ㄊㄨㄛ","芭":"ㄅㄚ","苗":"ㄇㄧㄠˊ","藍":"ㄌㄢˊ","虹":"ㄏㄨㄥˊ","蜂":"ㄈㄥ","蜜":"ㄇㄧˋ","該":"ㄍㄞ","豆":"ㄉㄡˋ","赴":"ㄈㄨˋ","跺":"ㄉㄨㄛˋ","輪":"ㄌㄨㄣˊ","辰":"ㄔㄣˊ","透":"ㄊㄡˋ","運":"ㄩㄣˋ","邦":"ㄅㄤ","郡":"ㄐㄩㄣˋ","陡":"ㄉㄡˇ","陪":"ㄆㄟˊ","陸":"ㄌㄨˋ","頂":"ㄉㄧㄥˇ","飄":"ㄆㄧㄠ","驗":"ㄧㄢˋ","鷺":"ㄌㄨˋ","麗":"ㄌㄧˋ"});
+Object.assign(D,{"七":"ㄑㄧ","九":"ㄐㄧㄡˇ","代":"ㄉㄞˋ","但":"ㄉㄢˋ","假":"ㄐㄧㄚˇ","允":"ㄩㄣˇ","兒":"ㄦˊ","八":"ㄅㄚ","則":"ㄗㄜˊ","另":"ㄌㄧㄥˋ","叭":"ㄅㄚ","台":"ㄊㄞˊ","各":"ㄍㄜˋ","啟":"ㄑㄧˇ","喇":"ㄌㄚˇ","址":"ㄓˇ","奇":"ㄑㄧˊ","如":"ㄖㄨˊ","寬":"ㄎㄨㄢ","尾":"ㄨㄟˇ","已":"ㄧˇ","度":"ㄉㄨˋ","形":"ㄒㄧㄥˊ","拆":"ㄔㄞ","撐":"ㄔㄥ","播":"ㄅㄛ","斑":"ㄅㄢ","料":"ㄌㄧㄠˋ","朝":"ㄔㄠˊ","束":"ㄕㄨˋ","查":"ㄔㄚˊ","檔":"ㄉㄤˋ","檢":"ㄐㄧㄢˇ","決":"ㄐㄩㄝˊ","漏":"ㄌㄡˋ","灣":"ㄨㄢ","知":"ㄓ","碌":"ㄌㄨˋ","秒":"ㄇㄧㄠˇ","稍":"ㄕㄠ","站":"ㄓㄢˋ","算":"ㄙㄨㄢˋ","紋":"ㄨㄣˊ","結":"ㄐㄧㄝˊ","絲":"ㄙ","經":"ㄐㄧㄥ","義":"ㄧˋ","虫":"ㄔㄨㄥˊ","行":"ㄒㄧㄥˊ","規":"ㄍㄨㄟ","許":"ㄒㄩˇ","詢":"ㄒㄩㄣˊ","資":"ㄗ","超":"ㄔㄠ","趕":"ㄍㄢˇ","載":"ㄗㄞˋ","辦":"ㄅㄢˋ","速":"ㄙㄨˋ","連":"ㄌㄧㄢˊ","道":"ㄉㄠˋ","達":"ㄉㄚˊ","遮":"ㄓㄜ","鎖":"ㄙㄨㄛˇ","預":"ㄩˋ","類":"ㄌㄟˋ","龍":"ㄌㄨㄥˊ"});
+Object.assign(D,{"價": "ㄐㄧㄚˋ", "半": "ㄅㄢˋ", "味": "ㄨㄟˋ", "察": "ㄔㄚˊ", "封": "ㄈㄥ", "爆": "ㄅㄠˋ", "移": "ㄧˊ", "聊": "ㄌㄧㄠˊ", "警": "ㄐㄧㄥˇ", "讚": "ㄗㄢˋ", "轉": "ㄓㄨㄢˇ", "迷": "ㄇㄧˊ", "錢": "ㄑㄧㄢˊ", "陌": "ㄇㄛˋ", "靜": "ㄐㄧㄥˋ"});
+Object.assign(D,{"丈":"ㄓㄤˋ","今":"ㄐㄧㄣ","介":"ㄐㄧㄝˋ","伯":"ㄅㄛˊ","健":"ㄐㄧㄢˋ","受":"ㄕㄡˋ","叮":"ㄉㄧㄥ","呆":"ㄉㄞ","喂":"ㄨㄟˋ","嚀":"ㄋㄧㄥˊ","夾":"ㄐㄧㄚ","姑":"ㄍㄨ","姨":"ㄧˊ","婆":"ㄆㄛˊ","嫌":"ㄒㄧㄢˊ","寄":"ㄐㄧˋ","居":"ㄐㄩ","差":"ㄔㄚˋ","康":"ㄎㄤ","您":"ㄋㄧㄣˊ","拜":"ㄅㄞˋ","敬":"ㄐㄧㄥˋ","敲":"ㄑㄧㄠ","晴":"ㄑㄧㄥˊ","歲":"ㄙㄨㄟˋ","濕":"ㄕ","祝":"ㄓㄨˋ","禮":"ㄌㄧˇ","窄":"ㄓㄞˇ","筷":"ㄎㄨㄞˋ","紹":"ㄕㄠˋ","耶":"ㄧㄝˊ","肩":"ㄐㄧㄢ","舅":"ㄐㄧㄡˋ","裝":"ㄓㄨㄤ","親":"ㄑㄧㄣ","貌":"ㄇㄠˋ","賽":"ㄙㄞˋ","輩":"ㄅㄟˋ","郵":"ㄧㄡˊ","鄰":"ㄌㄧㄣˊ","阿":"ㄚ","館":"ㄍㄨㄢˇ","體":"ㄊㄧˇ"});
+Object.assign(D,{"亂":"ㄌㄨㄢˋ","係":"ㄒㄧˋ","元":"ㄩㄢˊ","光":"ㄍㄨㄤ","冬":"ㄉㄨㄥ","冷":"ㄌㄥˇ","力":"ㄌㄧˋ","勢":"ㄕˋ","卻":"ㄑㄩㄝˋ","參":"ㄘㄢ","反":"ㄈㄢˇ","喻":"ㄩˋ","夏":"ㄒㄧㄚˋ","害":"ㄏㄞˋ","尖":"ㄐㄧㄢ","局":"ㄐㄩˊ","弄":"ㄋㄨㄥˋ","急":"ㄐㄧˊ","惰":"ㄉㄨㄛˋ","感":"ㄍㄢˇ","懶":"ㄌㄢˇ","撞":"ㄓㄨㄤˋ","昨":"ㄗㄨㄛˊ","暗":"ㄢˋ","曆":"ㄌㄧˋ","朗":"ㄌㄤˇ","村":"ㄘㄨㄣ","架":"ㄐㄧㄚˋ","棵":"ㄎㄜ","池":"ㄔˊ","浪":"ㄌㄤˋ","涼":"ㄌㄧㄤˊ","火":"ㄏㄨㄛˇ","燙":"ㄊㄤˋ","特":"ㄊㄜˋ","狀":"ㄓㄨㄤˋ","瓶":"ㄆㄧㄥˊ","甩":"ㄕㄨㄞˇ","瞧":"ㄑㄧㄠˊ","矮":"ㄞˇ","禍":"ㄏㄨㄛˋ","程":"ㄔㄥˊ","穿":"ㄔㄨㄢ","管":"ㄍㄨㄢˇ","籍":"ㄐㄧˊ","組":"ㄗㄨˇ","縣":"ㄒㄧㄢˋ","繡":"ㄒㄧㄡˋ","羞":"ㄒㄧㄡ","肚":"ㄉㄨˋ","臺":"ㄊㄞˊ","芒":"ㄇㄤˊ","費":"ㄈㄟˋ","趣":"ㄑㄩˋ","踮":"ㄉㄧㄢˇ","野":"ㄧㄝˇ","鏡":"ㄐㄧㄥˋ","隊":"ㄉㄨㄟˋ","飽":"ㄅㄠˇ","餘":"ㄩˊ","齊":"ㄑㄧˊ"});
 const TN=h=>(D[h]||"").match(/[ˊˇˋ˙]/)?.[0]||"";
 function zy(z){const t=(z.match(/[ˊˇˋ]/)||[""])[0],a=[...z.replace(/[˙ˊˇˋ]/g,"")];return `<span class="z">${z[0]=="˙"?'<b class="d">˙</b>':""}${a.map((s,i)=>`<b>${s=="ㄧ"?"一":s}${i==a.length-1&&t?`<i>${t}</i>`:""}</b>`).join("")}</span>`}
 // 注音：含「一、不」變調與疊字稱謂輕聲；字後 [ ] 可指定讀音
@@ -73,7 +111,7 @@ if(h=="量"&&(p=="數"||n=="詞"))z="ㄌㄧㄤˋ";
 if(h=="服"&&(p=="衣"||p=="舒"))z="˙ㄈㄨ";
 if(h=="思"&&p=="意")z="˙ㄙ";if(h=="息"&&p=="休")z="˙ㄒㄧ";
 if(h=="頭"&&"骨石舌".includes(p||" "))z="˙ㄊㄡ";
-if("爸媽哥姐弟妹星爺奶叔".includes(h)&&p==h)z="˙"+z.replace(/[ˊˇˋ]/,"");return z}
+if("爸媽哥姐弟妹星爺奶叔謝".includes(h)&&p==h)z="˙"+z.replace(/[ˊˇˋ]/,"");return z}
 function R(s){return s.replace(/([「（]*)([\u3400-\u9fff])(?:\[([^\]]+)\])?([，。！？：、」）]*)/g,(m,a,h,z,b,i)=>{const k=i+a.length;if(z=="-")return `<span class="nw">${a}${h}${b}</span>`;z=z||read(h,s[k-1],s[k+1]);
 const c=z?`<span class="c">${h}${zy(z)}</span>`:h;return a||b?`<span class="nw">${a}${c}${b}</span>`:c})}
 const plain=s=>s.replace(/\[[^\]]+\]/g,"");
@@ -101,15 +139,15 @@ const split=(a,b)=>{const r=el("div","split");r.append(a,b);return r};
 const txt=(s,c="")=>el("div",c,R(s));
 const add=(...a)=>$.append(...a);
 let listening=null;
-const cheer=()=>{say("答對了！",1.1);party()};
+const cheer=()=>{say("答對了！加十分",1.1);plus()};
+function plus(){SCORE+=10;if(S.l)S.pt=(S.pt||0)+10;const e=document.getElementById("score");if(e)e.textContent=`🏅 ${SCORE} 分`}
 const stop=()=>{listening&&listening.abort();listening=null;rec&&rec.state!="inactive"&&rec.stop();rec=null};
 // 字級只依螢幕大小決定，作答後版面不會跟著縮放
-function fit(){const p=innerHeight>innerWidth;$.style.fontSize=Math.max(13,Math.min(33,innerWidth/(p?23:40),innerHeight/(p?36:25)))+"px"}
-let lastW=innerWidth;addEventListener("resize",()=>{if(innerWidth!=lastW){lastW=innerWidth;draw()}else fit()});
+let lastW=innerWidth;addEventListener("resize",()=>{if(innerWidth!=lastW&&!listening){lastW=innerWidth;draw()}else fit()});
 const TABS=[["✏️","筆順"],["🌼","生字"],["🚂","句型"],["❗","標點"],["📜","課文"],["📖","閱讀"],["🏆","評量"]];
 function go(t){stop();timer++;tab=t;S={};draw()}
 function draw(){const a=el("a","btn","🏠"+R("選單"));a.href="c1aindex.html";
-bar.replaceChildren(a,...TABS.map(([i,n],k)=>btn(i+R(n),()=>go(k),tab==k?"on":"")));
+bar.replaceChildren(a,...TABS.map(([i,n],k)=>btn(i+R(n),()=>go(k),tab==k?"on":"")));const sc=el("span","");sc.id="score";sc.textContent=`🏅 ${SCORE} 分`;bar.append(sc);
 const top=$.scrollTop;$.replaceChildren();const fn=[write,words,pattern,punct,lesson,reading,quiz][tab];if(S.mini)quiz();else{fn();if(MINI[TABS[tab][1]])add(row(btn("📝 "+R("學完了，做五題小測驗"),startMini,"mini")))}fit();$.scrollTop=top}
 const W=[["路","小路","人和車走的地方。","我走在小路上。"],["長","很長","從這一端到那一端很遠。","大蛇很長[ㄔㄤˊ]，小蟲很短。"],["白","白雲","像雪一樣的顏色。","天上有白雲。"],["花","花朵","植物開的花。","花園裡開滿了花。"],["紅","紅花","像蘋果一樣的顏色。","紅花和蘋果都是紅的。"],["走","走路","用兩隻腳前進。","妹妹走路上學。"],["在","現在","說明人或東西的位置。","小貓在桌子上。"],["向","向著","對著某人或某處。","我向老師問好。"],["說","說話","用嘴巴講出來。","弟弟說：「你好！」"],["朵","一朵","數花和雲的量[ㄌㄧㄤˋ]詞。","天上有一朵雲。"],["從","從前","由某個地方或時間開始。","我從家裡走到學校。"],["頭","一頭","東西的一端。","小路的那一頭有紅旗。"],["那","那裡","指比較遠的人或物。","那裡有一座山。"]];
 // 情境圖：[圖示,x,y,大小]
@@ -119,17 +157,17 @@ function pic(h){const[bg,...it]=PIC[h];const d=el("div");d.innerHTML=`<svg class
 function words(){if(S.game!=null){const g=S.game,[h,w]=W[g];S.opt??=[h,...mix(W.map(x=>x[0]).filter(c=>c!=h)).slice(0,3)];
 add(txt("聽一聽，找出正確的字","big"),btn("🔊"+R("再聽一次"),()=>say(w)),choice(S.opt.map(bare),null,true),fb(),row(btn(R("下一個"),()=>{const n=(g+1)%W.length;S={game:n};draw();say(W[n][1])},"on"),btn("↩ "+R("回生字卡"),()=>{S={};draw()})));return}
 const i=S.i||0,[h,w,m,e]=W[i];
-add(txt("點一個生字，看圖認識它"),row(...W.map((x,j)=>btn(R(x[0]),()=>{S.i=j;draw()},i==j?"on":""))),btn("🎯"+R("玩聽音找字"),()=>{S={game:i};draw();say(W[i][1])},"balloon"),
+add(txt("點一個生字，看圖認識它"),row(...W.map((x,j)=>btn(R(x[0]),()=>{S.i=j;draw()},i==j?"on":""))),
 split(pic(h),col(el("div","big hi",R(h+"　"+w)),txt(m),txt(e,"text"),btn("🔊"+R("唸給我聽"),()=>say(w+"。"+e)))))}
 const NS="http://www.w3.org/2000/svg";
 const sv=(t,a)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);return e};
-const SN={"路":["豎","橫折","橫","豎","橫","豎","挑","撇","橫撇","捺","豎","橫折","橫"],"長":["豎","橫","橫","橫","橫","豎挑","撇","捺"],"白":["撇","豎","橫折","橫","橫"],"花":["豎","橫","橫","撇","撇","豎","橫","豎曲鉤"],"紅":["撇挑","撇挑","點","點","點","點","橫","豎","橫"],"走":["橫","豎","橫","豎","橫","撇","捺"],"在":["橫","撇","豎","橫","豎","橫"],"向":["撇","豎","橫折鉤","豎","橫折","橫"],"說":["點","橫","橫","橫","豎","橫折","橫","撇","點","豎","橫折","橫","撇","豎曲鉤"],"朵":["豎撇","橫折橫","橫","豎","撇","長頓點"],"從":["撇","撇","豎","撇","點","撇","點","豎","橫","撇","捺"],"頭":["橫","豎","橫折","橫","點","撇","挑","橫","撇","豎","橫折","橫","橫","橫","撇","長頓點"],"那":["橫折鉤","橫","橫","豎撇","橫撇","彎鉤","豎"]};
+const SN={"路":["豎","橫折","橫","豎","橫","豎","挑","撇","橫撇","捺","豎","橫折","橫"],"長":["豎","橫","橫","橫","橫","豎挑","撇","捺"],"白":["撇","豎","橫折","橫","橫"],"花":["豎","橫","橫","撇","撇","豎","橫","豎曲鉤"],"紅":["撇挑","撇挑","點","點","點","點","橫","豎","橫"],"走":["橫","豎","橫","豎","橫","撇","捺"],"在":["橫","撇","豎","橫","豎","橫"],"向":["撇","豎","橫折鉤","豎","橫折","橫"],"說":["點","橫","橫","橫","豎","橫折","橫","撇","點","豎","橫折","橫","撇","豎曲鉤"],"朵":["豎撇","橫折橫","橫","豎","撇","長頓點"],"從":["撇","撇","豎","撇","點","撇","點","豎","橫","撇","捺"],"頭":["橫","豎","橫折","橫","點","撇","挑","橫","撇","豎","橫折","橫","橫","橫","撇","長頓點"],"那":["橫折鉤","橫","橫","撇","橫鉤","彎鉤","豎"]};
 const sname=(h,i)=>SN[h][i];
 const sayName=n=>say(n.replace(/橫/g,"恆").replace(/挑/g,"窕").replace(/長/g,"常"),1.3);
 const PART={路:["足",0,7],長:["長",0,8],白:["白",0,5],花:["艸",0,4],紅:["糸",0,6],走:["走",0,7],在:["土",3,6],向:["口",3,6],說:["言",0,7],朵:["木",2,6],從:["彳",0,3],頭:["頁",7,16],那:["邑",4,7]};
 function pad(h,blank){const s=sv("svg",{viewBox:"0 0 2050 2050",class:"pad"});s.append(sv("path",{d:"M1025 0V2050M0 1025H2050",stroke:"#e5b9b0","stroke-width":8,"stroke-dasharray":"40 40"}));blank||SD[h].forEach(k=>s.append(sv("path",{d:k[0],fill:"#ddd8cc"})));return s}
 const ink=(s,k,c)=>s.append(sv("path",{d:k[0],fill:c}));
-function demo(s,h,msg){const me=++timer;let i=0;const one=()=>{if(me!=timer||!s.isConnected||i>=SD[h].length)return;const k=SD[h][i],id="k"+me+"_"+i,cp=sv("clipPath",{id});cp.append(sv("path",{d:k[0]}));
+function demo(s,h,msg){const me=++timer;let i=0;const one=()=>{if(me!=timer||!s.isConnected)return;if(i>=SD[h].length){radSay(h,"",msg);return}const k=SD[h][i],id="k"+me+"_"+i,cp=sv("clipPath",{id});cp.append(sv("path",{d:k[0]}));
 const l=sv("polyline",{points:k[1].join(" "),fill:"none",stroke:"#b8402f","stroke-width":420,"stroke-linecap":"round","stroke-linejoin":"round","clip-path":`url(#${id})`});s.append(cp,l);const n=l.getTotalLength()+420;l.style.strokeDasharray=n+" "+n;
 l.animate([{strokeDashoffset:n},{strokeDashoffset:0}],{duration:450,fill:"both"}).onfinish=()=>{i++;setTimeout(one,450)};msg.innerHTML=R(sname(h,i));sayName(sname(h,i))};one()}
 function trace(s,h,msg,done){let i=0,p=null,line,miss=0;const at=e=>{const q=new DOMPoint(e.clientX,e.clientY).matrixTransform(s.getScreenCTM().inverse());return[q.x,q.y]};
@@ -138,14 +176,14 @@ s.onpointermove=e=>{if(!p)return;p.push(at(e));line.setAttribute("points",p.join
 s.onpointercancel=()=>{p=null;line?.remove()};
 s.onpointerup=()=>{if(!p)return;const t=SD[h][i][1].map(x=>x.split(",").map(Number)),near=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1])<330;
 const good=p.length>1&&near(p[0],t[0])&&near(p.at(-1),t.at(-1));line.remove();p=null;
-if(good){ink(s,SD[h][i],"#3b3226");const nm=sname(h,i);sayName(nm);i++;miss=0;msg.innerHTML=R(nm+(i==SD[h].length?"，寫好了！":"，好棒！"));if(i==SD[h].length)done?done():cheer()}
+if(good){ink(s,SD[h][i],"#3b3226");const nm=sname(h,i);sayName(nm);i++;miss=0;msg.innerHTML=R(nm+(i==SD[h].length?"，寫好了！":"，好棒！"));if(i==SD[h].length){done?done():cheer();radSay(h,"答對了！加十分！")}}
 else{miss++;msg.innerHTML=R("再寫一次");if(miss>1){const c=sv("circle",{cx:t[0][0],cy:t[0][1],r:70,fill:"#b8402f"});s.append(c);setTimeout(()=>c.remove(),900)}}}}
 function write(){const i=S.i||0,h=W[i][0],msg=txt("先看一看，再寫一寫","say"),[rad,a,b]=PART[h],n=SD[h].length;let s=pad(h);
 const swap=x=>{timer++;s.replaceWith(x);return s=x};
 add(split(s,col(row(...W.map((x,j)=>btn(R(x[0]),()=>{timer++;S.i=j;draw()},i==j?"on":""))),txt(`${rad}部 ${b-a}+${n-b+a}　共 ${n} 畫`),msg,row(btn("▶"+R("看筆順"),()=>demo(swap(pad(h)),h,msg)),btn("✏️"+R("我來寫"),()=>{msg.innerHTML=R("照順序寫");trace(swap(pad(h)),h,msg)}),btn("🧩"+R("看部件"),()=>{const x=swap(pad(h));SD[h].forEach((k,j)=>ink(x,k,j>=a&&j<b?"#b8402f":"#2f6f9f"));msg.innerHTML=R("紅色是部首")})))));trace(s,h,msg)}
-function choice(o,done,plain){S.x??=[];const v=plain?0:((S.i||0)+(S.j||0))%3,pick=(ok,key)=>{if(S.a)return;if(ok){S.a=1;cheer();done&&done(!S.x.length)}else if(!S.x.includes(key))S.x.push(key);draw()};
+function choice(o,done,plain){S.x??=[];const v=plain?0:((S.i||0)+(S.j||0))%2,pick=(ok,key)=>{if(S.a)return;if(ok){S.a=1;cheer();done&&done(!S.x.length)}else if(!S.x.includes(key))S.x.push(key);draw()};
 if(v==2){S.c??=Math.random()<.5?o[0]:mix(o.slice(1))[0];const yes=S.c==o[0];return col(txt("這個答案對不對？","note"),txt(S.a?o[0]:S.c,"card"+(S.a?" ok":"")),row(...[["⭕ 對",true],["❌ 錯",false]].map(([t,a])=>btn(R(t),()=>pick(a==yes,t),"balloon big"+(S.x.includes(t)?" no":"")))))}
-S.o??=mix(o);const g=el("div","grid");S.o.forEach(a=>g.append(btn(R(a),()=>pick(a==o[0],a),(v==1?"balloon ":"")+(S.a&&a==o[0]?"ok":S.x.includes(a)?"no":""))));return g}
+S.o??=mix(o.slice(0,4));const long=o.some(v=>v.replace(/\[[^\]]*\]/g,"").length>5),g=el("div",long?"grid long":"grid");S.o.forEach(a=>g.append(btn(R(a),()=>pick(a==o[0],a),(v==1&&!long?"balloon ":"")+(S.a&&a==o[0]?"ok":S.x.includes(a)?"no":""))));return g}
 const fb=()=>txt(S.a?"答對了！🎉":S.x?.length||S.bad?"再想想看，換一個答案 🌱":"　","say");
 const DIE=["月亮|彎彎|吵吵","眼睛|圓圓|長長","蘋果|紅紅|吵吵","白雲|白白|甜甜","小路|長長|香香","大樹|高高|酸酸","糖果|甜甜|高高","花朵|香香|鹹鹹","檸檬|酸酸|吵吵","草地|綠綠|響響","兔耳朵|長長|甜甜","小河|彎彎|辣辣","棉花|軟軟|吵吵","石頭|硬硬|香香","太陽|暖暖|酸酸","冰塊|冰冰|吵吵","西瓜|圓圓|響響","頭髮|黑黑|甜甜","露珠|亮亮|辣辣","小雨|細細|胖胖"],MANY=["車子|輛","故事書|本","小狗|隻","衣服|件","紅花|朵","蘋果|顆","毛巾|條","白紙|張","鞋子|雙","雨傘|把","白雲|朵","作業本|本","小鳥|隻","外套|件","西瓜|顆","卡車|輛","圖畫|張","襪子|雙","房子|間","教室|間"],YE=["我|妹妹|喝水","爸爸|媽媽|看書","哥哥|弟弟|跑步","姐姐|我|唱歌","小貓|小狗|睡覺","老師|同學|笑了","紅花|白花|開了","我|爺爺|散步","小鳥|蝴蝶|會飛","弟弟|妹妹|畫圖","媽媽|姐姐|掃地","小明|小安|跳繩","我|哥哥|吃飯","奶奶|爺爺|種花","青蛙|小魚|會游泳","爸爸|叔叔|開車","妹妹|我|愛吃香蕉","小美|小華|寫字","兔子|小鹿|跳得快","太陽|月亮|出來了"],BA=["弟弟|喝完|牛奶","妹妹|吃掉|餅乾","哥哥|踢走|皮球","爸爸|洗好|車子","媽媽|摺好|衣服","姐姐|寫完|功課","小狗|咬破|鞋子","大風|吹走|帽子","我|擦乾淨|桌子","小貓|打翻|水杯","老師|打開|窗戶","爺爺|修好|椅子","奶奶|煮熟|青菜","小鳥|吃掉|小蟲","弟弟|撕破|圖畫紙","妹妹|收好|玩具","大雨|淋溼|書包","小明|借走|故事書","太陽|晒乾|毛巾","哥哥|關上|大門"],PUNC=["我走在小路上▢|。","你要去哪裡▢|？","哇▢好漂亮的花！|！","下雨了▢我們回家吧！|，","紅花▢白花和小草都長高了。|、","爸爸說▢「走吧！」|：","弟弟在看書▢|。","這是誰的帽子▢|？","好高的山啊▢|！","放學後▢我們去公園。|，","我喜歡蘋果▢香蕉和西瓜。|、","老師說▢「上課了。」|：","天上有白雲▢|。","你喜歡什麼顏色▢|？","生日快樂▢|！","吃飯前▢要先洗手。|，","書包裡有鉛筆▢尺和課本。|、","媽媽問▢「你餓了嗎？」|：","小狗正在睡覺▢|。","我可以跟你玩嗎▢|？","太棒了▢我們贏了！|！","天黑了▢星星出來了。|，","我會唱歌▢跳舞和畫圖。|、","小鳥說▢「早安！」|：","妹妹喝了一杯水▢|。","現在幾點了▢|？","小心▢車子來了！|！","走過小橋▢就到我家了。|，","爸爸▢媽媽和我都在家。|、","妹妹說▢「我好開心。」|：","花園裡開滿了花▢|。","路的那一頭有什麼▢|？"],PS=[["小路上的花","星期天，我走在小路上。路邊開了紅花和白花。蝴蝶在花朵上跳舞。我停下來聞一聞花香。回家後，我把花畫下來。"],["蝸牛過河","下雨後，路上有一條小水溝。小蝸牛想到對面找朋友。小螞蟻撿來一片葉子。牠們坐著葉子到了對面。蝸牛開心的說謝謝。"],["放風箏","春天的風很大。爸爸帶我去草地放風箏。我拉著線向前跑。風箏飛得又高又遠。大家都抬頭看我的風箏。"],["幫忙澆花","早上，奶奶在院子裡種花。花的葉子有點乾了。妹妹拿水壺來幫忙。她慢慢的把水澆在土上。奶奶笑著說妹妹真貼心。"],["走馬看花","小安跑步逛公園。她什麼花也沒看清楚。爸爸要她放慢腳步。小安蹲下來仔細看。原來花上有一隻小瓢蟲。"]],QA=["走在小路上|坐在教室裡|游在河裡|睡在床上#0;紅花和白花|黃花和紫花|只有草|大樹和石頭#1;花香引起注意|花朵在唱歌|路被擋住了|天空下雨了#3;花很美，想記下來|老師要他睡覺|花都不見了|他不喜歡花#4;仔細欣賞身邊的美|走路要跑很快|花可以隨便摘|出門不用看路#3;停下來看小鳥|閉著眼睛走路|把花踩扁|一直低頭玩玩具#3","小水溝|高山|大樹|圍牆#0;找朋友|買東西|去上學|抓小魚#1;蝸牛自己過不去|螞蟻想睡覺|葉子很好吃|天氣太熱了#2;得到朋友幫忙|被大人罵了|找到一朵花|學會了飛#4;朋友要互相幫忙|下雨不能出門|葉子不能撿|蝸牛跑最快#2;幫同學撿起書本|笑別人走得慢|自己先走掉|搶別人的東西#2","草地|海邊|教室|山洞#1;風箏|皮球|書包|雨傘#2;春天風很大|天上沒有雲|草長得很高|爸爸在睡覺#0;因為很好看|因為下雨了|因為天黑了|因為線斷在地上#3;我放風箏很成功|風箏壞掉了|大家想回家|天上掉東西#4;和家人到戶外玩|整天看電視|在教室寫考卷|躲在房間裡#1","院子裡|馬路上|學校裡|商店裡#0;水壺|掃把|鉛筆|球拍#2;花葉子乾了|奶奶口渴了|地上太髒了|天上下大雨#1;為了好好照顧花|因為水壺太重不想拿|因為想玩泥巴|因為花跑走了#3;妹妹懂得關心別人|妹妹很愛哭|奶奶不喜歡花|種花很危險#4;幫媽媽收衣服|把玩具丟滿地|看到垃圾踢一踢|大聲吵別人睡覺#2","公園|海邊|書店|市場#0;一隻小瓢蟲|一隻大象|一本書|一顆球#4;跑太快了|天太黑了|花都謝了|她沒帶書包#1;放慢腳步仔細看|跑得更快|閉上眼睛|請別人抱她#3;看得匆忙，不仔細|騎著馬去買花|花長得像馬|走路像小馬一樣可愛#1;看書時一字一字讀懂|寫字寫得飛快|考卷不看就交|吃飯邊跑邊吃#3"],SAY=[["用「……也……」說一句話","..也..","我喜歡唱歌，哥哥也喜歡唱歌。"],["用「一……又一……」說一句話","[一1](.)又[一1]\\1","天上有一朵又一朵的白雲。"],["用「把」說一句話",".把..","弟弟把牛奶喝完了。"],["用「被」說一句話",".被..","帽子被風吹走了。"],["用疊字詞加「的」說一句話","(.)\\1的.","彎彎的月亮掛在天上。"],["用「一邊……一邊……」說一句話","一邊.+一邊.","妹妹一邊走路，一邊唱歌。"],["用「向……說……」說一句話",".向.+說.","我向老師說早安。"],["用「因為……所以……」說一句話","因[為爲].+所以.","因為下雨了，所以我帶雨傘。"]],MORE=["小路|我們沿著▢邊回家。","很長|長頸鹿的脖子很▢。","白雲|小兔子的毛是▢色的。","花朵|春天到了，▢都開了。","紅花|蘋果是▢色的。","走路|弟弟慢慢▢回家。","現在|爸爸▢家裡看書。","向著|小花▢著太陽。","說話|上課時不可以大聲▢話。","一朵|我送媽媽一▢花。","從前|▢前山上住著一位老人。","一頭|我抬起▢看星星。","那裡|▢座山好高。"];
 const Q=(t,q,...o)=>({t,q,o});
@@ -155,17 +193,17 @@ const PAT=[["疊字詞","同一個字說兩次，讓樣子更清楚。","彎彎�
 ["也","兩件事有相同的地方，第二句加上「也」。","我喝水，妹妹也喝水。",()=>YE.map(x=>{const[a,b,v]=x.split("|");return Q("合併句子",`「${a}${v}。${b}${v}。」合起來是哪一句？`,`${a}${v}，${b}也${v}。`,`${a}也${v}，${b}${v}也。`,`${a}${v}也，${b}${v}。`,`${a}${v}，也${v}${b}。`)})],
 ["把和被","同一件事，可以換個順序說。","葉子被風吹走。",()=>BA.map((x,i)=>{const[a,v,o]=x.split("|"),w=i%2?"把":"被",r=w=="被"?`${o}被${a}${v}了。`:`${a}把${o}${v}了。`;return Q("換句話說",`「${a}${v}${o}了。」改成「${w}」的句子是哪一句？`,r,w=="被"?`${a}被${o}${v}了。`:`${o}把${a}${v}了。`,`${o}把${a}被${v}了。`,`${v}了${a}${w}${o}。`)})]];
 function pattern(){const m=S.m||0,[n,why,ex,make]=PAT[m];S.l??=some(make(),10);S.i??=0;const x=S.l[S.i];
-add(row(...PAT.map((p,i)=>btn(R(p[0]),()=>{S={m:i};draw()},m==i?"on":""))),txt(why+"例：「"+ex+"」","note"),txt(`第 ${S.i+1} / 10 題`,"note hi"),txt(x.q,"center big"),choice(x.o),fb());
-if(S.a)add(btn(R(S.i<9?"下一題":"再玩一次"),()=>{S=S.i<9?{m,l:S.l,i:S.i+1}:{m};draw()},"on"))}
+add(row(...PAT.map((p,i)=>btn(R(p[0]),()=>{S={m:i};draw()},m==i?"on":""))),txt(why+"例：「"+ex+"」","note"),txt(`第 ${S.i+1} / ${S.l.length} 題`,"note hi"),txt(x.q,"center big"),choice(x.o),fb());
+if(S.a)add(btn(R(S.i<S.l.length-1?"下一題":"再玩一次"),()=>{S=S.i<S.l.length-1?{m,l:S.l,i:S.i+1}:{m};draw()},"on"))}
 const TWO=["下雨了▢我們快回家▢","天黑了▢星星出來了▢","妹妹口渴了▢她喝了一杯水▢","放學後▢我們去公園▢","春天到了▢花都開了▢","爸爸回來了▢我很開心▢","風一吹▢葉子就落下來▢","吃飯前▢我先洗手▢","上課了▢大家快坐好▢","鈴聲響了▢我們進教室▢"];
 function punct(){if(S.other){add(btn("↩ "+R("回到練習"),()=>{S={};draw()},"on"),txt("下面的符號先認識就好，不會考","note"),...["？ 問號：問別人問題","！ 驚嘆號：很高興或很驚訝","、 頓號：把幾樣東西分開","： 冒號：寫出別人說的話","「」 引號：把說的話包起來"].map(v=>txt(v)));return}
 const k=S.k||0,parts=TWO[k].split("▢");S.f??=0;
 const line=el("div","text big",parts.slice(0,-1).map((p,i)=>R(p)+`<span class="slot${i==S.f?" now":""}">${i<S.f?"，。"[i]:""}</span>`).join(""));
 add(txt("複習：逗號和句號","big hi"),txt("逗號：話還沒說完，停一下。句號：一句話說完了。","note"),txt(`第 ${k+1} / 10 句　點一個符號放進黃格子`,"note"),line,
-row(...["，","。"].map((m,i)=>btn(m+" "+R(i?"句號":"逗號"),()=>{if(S.f>1)return;if(i==S.f){S.f++;S.bad=0;if(S.f==2)cheer();else say(i?"句號":"逗號")}else S.bad=1;draw()},"balloon big"))),
+row(...["，","。"].map((m,i)=>btn(m+" "+R(i?"句號":"逗號"),()=>{if(S.f>1)return;if(i==S.f){S.f++;S.bad=0;cheer()}else S.bad=1;draw()},"balloon big"))),
 txt(S.f==2?"答對了！🎉":S.bad?"再想一想：話說完了嗎？":"　","say"),
 row(btn("🔊"+R("讀一讀"),()=>say(TWO[k].replace("▢","，").replace("▢","。"))),btn(R("下一句"),()=>{S={k:(k+1)%10};draw()}),btn(R("認識其他符號"),()=>{S={other:1};draw()})))}
-const PQ=()=>[...["下雨了▢我們回家吧","天黑了▢星星出來了","吃飯前▢要先洗手","放學後▢我們去公園","走過小橋▢就到我家了","春天到了▢花都開了","起床以後▢我先刷牙","上課了▢大家快坐好","風一吹▢葉子就落下來","看到老師▢我會問好","小狗很可愛▢我很喜歡牠","妹妹口渴了▢想要喝水","爸爸回來了▢我很開心","天氣很熱▢我們去玩水","鈴聲響了▢大家進教室","晚上到了▢月亮出來了"].map(q=>({t:"放標點",q:q.replace("▢","▢")+"。",o:["，","。"]})),...["我走在小路上","弟弟在看書","天上有白雲","小狗正在睡覺","妹妹喝了一杯水","花園裡開滿了花","我喜歡唱歌","爸爸在洗車","媽媽在煮飯","小鳥在樹上唱歌","紅花開了","哥哥會騎車","我們一起做早操","奶奶在種花","老師笑了","小魚在水裡游"].map(q=>({t:"放標點",q:q+"▢",o:["。","，"]})),...["下雨了▢我們快回家▢","天黑了▢星星出來了▢","妹妹口渴了▢她喝了一杯水▢","放學後▢我們去公園▢","春天到了▢花都開了▢","爸爸回來了▢我很開心▢","風一吹▢葉子就落下來▢","吃飯前▢我先洗手▢","上課了▢大家快坐好▢","鈴聲響了▢我們進教室▢"].map(q=>{const[a,b]=q.split("▢");return{t:"找正確的句子",q:"哪一句的標點正確？",o:[`${a}，${b}。`,`${a}。${b}，`]}})];
+const PQ=()=>TWO.map(v=>{const[a,b]=v.split("▢");return{t:"找出正確的標點",q:"哪一句的標點正確？",o:[`${a}，${b}。`,`${a}。${b}，`,`${a}，${b}，`,`${a}${b}，。`]}});
 const LV=["提取訊息","提取訊息","推論訊息","推論訊息","詮釋整合","比較評估"];
 const ASK=[["主角走在哪裡？","路邊開了什麼花？","主角為什麼停下來？","為什麼要把花畫下來？","這篇短文告訴我們什麼？","哪個做法和主角最像？"],["路上有什麼？","蝸牛想做什麼？","為什麼需要葉子？","蝸牛為什麼開心？","這個故事告訴我們什麼？","哪個做法和小螞蟻最像？"],["爸爸帶我去哪裡？","我們放什麼？","為什麼適合放風箏？","大家為什麼抬頭看？","最後一句表示什麼？","哪個活動和故事最像？"],["奶奶在哪裡種花？","妹妹拿什麼幫忙？","妹妹為什麼要澆花？","妹妹為什麼慢慢澆？","奶奶的話表示什麼？","哪個做法和妹妹最像？"],["小安在哪裡跑步？","小安在花上看到什麼？","起先為什麼沒看清楚？","她怎麼發現瓢蟲的？","「走馬看花」是什麼意思？","哪個做法和後來的小安最像？"]];
 const sent=p=>p.match(/[^。]+。/g);
@@ -178,12 +216,12 @@ function withText(p,right,ev){const hit=S.a&&ev,t=hit?marked(p,ev[0]):txt(p,"tex
 if(hit){add(t,right);return}
 if(!S.q){add(t,btn("👉 "+R("讀好了，看題目"),()=>{S.q=1;draw()},"on"))}else add(btn("📖 "+R("再看短文"),()=>{S.q=0;draw()}),right)}
 function reading(){const n=S.n||0,j=S.j||0,x=RD[n*6+j],nx=btn(R("下一題"),()=>{S=j<5?{n,j:j+1,q:1}:{n:(n+1)%5};draw()},"on");if(!S.a)nx.style.visibility="hidden";
-withText(x.p,col(row(...PS.map((p,i)=>btn(String(i+1),()=>{S={n:i};draw()},n==i?"on":""))),txt(PS[n][0]+"："+x.t,"note hi"),txt(x.q,"center big"),choice(x.o),fb(),row(nx)),x.ev)}
+withText(x.p,col(row(...PS.map((p,i)=>btn(String(i+1),()=>{S={n:i};draw()},n==i?"on":""))),row(...[0,1,2,3,4,5].map(k=>btn(R(RD[n*6+k].t.slice(0,2)),()=>{S={n,j:k,q:1};draw()},k==j?"on":""))),txt(PS[n][0]+"："+x.t,"note hi"),txt(x.q,"center big"),choice(x.o),fb(),row(nx)),x.ev)}
 function whole(){return PS.flatMap(([name,p],n)=>{const a=sent(p),other=PS.filter((_,k)=>k!=n),oth=()=>some(other,3);
 return[{...Q("段落主旨","這篇短文的題目最適合是哪一個？",name,...oth().map(v=>v[0])),p},Q("開頭",`「${name}」的第一句是哪一句？`,a[0],...oth().map(v=>sent(v[1])[0])),...a.slice(0,-1).map((v,i)=>({...Q("前後順序",`「${v}」的下一句是什麼？`,a[i+1],...oth().map(w=>sent(w[1])[i+1])),p})),{t:"段落排序",q:`排出「${name}」的前四句`,order:a.slice(0,4)}]})}
 const SEN=[["路","放學後，我和同學沿著小▢走回家。","露,鷺,跑"],["路","過馬▢的時候，要先看看左右有沒有車。","露,跑,足"],["長","大象的鼻子很▢，可以捲起地上的香蕉。","常,場,張"],["長","妹妹把頭髮留得很▢，看起來很漂亮。","常,張,辰"],["白","藍藍的天空上，飄著一朵一朵的▢雲。","百,日,自"],["白","下雪以後，屋頂和地上都變成▢色的了。","百,自,目"],["花","春天到了，公園裡的▢都開得很漂亮。","化,華,草"],["花","蝴蝶和蜜蜂在▢叢中間飛來飛去。","化,華,苗"],["紅","熟透的蘋果又大又▢，看起來很好吃。","工,江,虹"],["紅","過馬路時，看見▢燈亮了就要停下來。","工,江,虹"],["走","弟弟剛學會▢路，常常不小心跌倒。","足,起,徒"],["走","吃完晚飯後，爺爺喜歡到公園▢路運動。","足,起,赴"],["在","爸爸正▢廚房裡幫媽媽洗碗。","再,左,存"],["在","小鳥停▢樹枝上，快樂的唱著歌。","再,左,有"],["向","太陽花的花朵總是▢著太陽。","像,同,尚"],["向","我▢老師揮揮手，開心的說再見。","像,同,回"],["說","老師▢故事的時候，大家都專心的聽。","話,脫,悅"],["說","別人幫助我們，我們要▢謝謝。","話,脫,稅"],["朵","媽媽生日那天，我送她一▢美麗的花。","躲,剁,枝"],["朵","天上有一▢很像小狗的雲。","躲,染,跺"],["從","我每天▢家裡走到學校去上學。","眾,徒,叢"],["從","▢前有一位老公公，住在高山上。","眾,徒,縱"],["頭","天上忽然下雨了，一滴雨打在我的▢上。","頁,顏,豆"],["頭","河裡有一顆圓圓的大石▢。","頁,投,豆"],["那","你看，▢座山又高又大。","哪,邦,娜"],["那","書桌上的▢本故事書是誰的？","哪,邦,郡"],["路","這條小▢彎彎曲曲的，一直通到山上。","露,陸,跳"],["走","看到紅燈時，不可以向前▢。","足,起,陡"],["花","奶奶每天早上都替院子裡的▢澆水。","化,華,芭"],["在","下雨天，我們留▢教室裡看書。","再,左,佐"]],FIX=[["我走在小{露}上。","路","跑,鷺"],["妹妹的頭髮很{常}。","長","張,場"],["天上飄著{百}雲。","白","自,日"],["公園裡的{化}開了。","花","華,草"],["蘋果又大又{工}。","紅","江,虹"],["我{再}教室裡看書。","在","左,有"],["我{像}老師說早安。","向","同,回"],["老師在{話}故事。","說","脫,稅"],["我送媽媽一{躲}花。","朵","剁,跺"],["我{眾}家裡走到學校。","從","徒,叢"],["大石{投}很重。","頭","頁,豆"],["{哪}座山很高。","那","邦,娜"]],TEXT=["小路長又長，我慢慢往前走。","路邊開了白花和紅花。","蝴蝶在花朵上向我招手。","我開心的說：「你好！」","我從家門口一直走到學校。","老師在那一頭對我微笑。"],GIST=[["小朋友走在{}上，看見路邊開了白花和{}，最後走到了{}。",["小路","紅花","學校"],["公園","青草"]],["路上有{}在花朵上招手，小朋友開心的說「{}」，一路走到老師那裡，老師對他{}。",["蝴蝶","你好","微笑"],["小鳥","生氣"]],["這篇課文寫小朋友從{}出發，沿路欣賞{}，心情很{}。",["家門口","花朵","開心"],["教室","難過"]],["小路很{}，小朋友{}往前走，路的那一頭有{}在等他。",["長","慢慢","老師"],["短","同學"]]],MORE2=["馬路","長大","白天","花園","紅色","走路","現在","方向","說話","花朵","從前","石頭","那裡"];
 const bare=v=>v.replace(/[\u3400-\u9fff]/g,"$&[-]");
-const stem=(h,t)=>t.replaceAll("▢",`▢（${D[h]}）`);
+const stem=(h,t)=>hole(t,h).replaceAll("▢",`▢（${D[h]}）`);
 const fillW=()=>SEN.map(([h,t])=>({t:"填國字",q:stem(h,t),w:h}));
 const fillZ=()=>SEN.map(([h,t])=>({t:"填注音",q:`「${t.replace("▢",h).replaceAll(h,h+"[-]")}」裡的「${h}[-]」怎麼讀？`,o:[D[h],...some([...new Set(W.map(x=>D[x[0]]))].filter(z=>z!=D[h]),3)]}));
 const pick=()=>SEN.map(([h,t,w])=>({t:"選國字",q:stem(h,t),o:[h,...w.split(",")].map(bare)}));
@@ -195,39 +233,41 @@ const strokes=()=>W.flatMap(([h])=>SD[h].map((_,k)=>({t:"認筆畫",q:`紅色的
 // 五題小測驗：每次盡量出沒做過的題目
 const SEEN={};
 function five(k,pool){let d=SEEN[k]||[];if(d.length<5)d=[...d,...mix(pool.map((_,i)=>i).filter(i=>!d.includes(i)))];SEEN[k]=d.slice(5);return d.slice(0,5).map(i=>pool[i])}
-const MINI={筆順:()=>strokes(),生字:()=>[...pick(),...fillZ()],句型:()=>PAT.flatMap(p=>p[3]()),標點:()=>PQ(),課文:()=>[...gist(),...fix()],閱讀:()=>RD};
+const MINI={筆順:()=>strokes(),生字:()=>items("字音字形",[...LZ,...SZ]),句型:()=>PAT.flatMap(p=>p[3]()),標點:()=>PQ(),課文:()=>[...gist(),...fix()],閱讀:()=>RD};
 function startMini(){const n=TABS[tab][1],pool=MINI[n]();let l=five(n,pool);if(n=="課文")l=[...some(gist(),2),...five("改錯",fix()).slice(0,3)];S={mini:1,g:-1,i:0,n:0,l};draw()}
 function lesson(){const k=S.k||0;
-const list=el("div","text",TEXT.map((t,i)=>`<span class="ln${i==k?" now":""}">${R(t)}</span>`).join(""));
+const all=S.all,list=el("div","text",TEXT.map((t,i)=>`<span class="ln${i==k?" now":""}">${R(t)}</span>`).join(""));
 [...list.children].forEach((e,i)=>e.onclick=()=>{stop();S={k:i};draw()});
 add(split(col(txt("課文：小路（練習版）","big hi"),list,row(btn("🔊"+R("聽全文"),()=>say(TEXT.join(""))))),
-col(txt(`第 ${k+1} 句，聽一聽，再自己唸`,"note"),txt(TEXT[k],"center big"),row(btn("🔊"+R("聽這句"),()=>say(TEXT[k])),btn(R("下一句"),()=>{stop();S={k:(k+1)%TEXT.length};draw()},"on")),speak({read:TEXT[k],e:""},()=>{}))))}
+col(row(btn(R("唸一句"),()=>{stop();S={k};draw()},all?"":"on"),btn(R("唸全文"),()=>{stop();S={k,all:1};draw()},all?"on":"")),txt(all?"看著左邊的課文，從頭唸到尾":TEXT[k],"center big"),row(btn("🔊"+R("聽這句"),()=>say(TEXT[k])),btn(R("下一句"),()=>{stop();S={k:(k+1)%TEXT.length};draw()},"on")),speak({read:all?TEXT.join(""):TEXT[k],e:""},()=>{}))))}
 // 語詞拖拉填充
-function gistBox(x,done){S.put??=[];const box=el("div","col"),parts=x.gist.split("{}");
-const place=(w,i)=>{if(S.a||i==null||S.put[i])return;if(w==x.ans[i]){S.put[i]=w;S.bad=0;if(x.ans.every((_,j)=>S.put[j])){cheer();done(!S.miss)}}else S.miss=S.bad=1;draw()};
-const line=el("div","text",parts.map((p,i)=>R(p)+(i<x.ans.length?`<span class="drop" data-i="${i}">${S.put[i]?R(S.put[i]):`(${i+1})`}</span>`:"")).join(""));
-const bank=row(...x.bank.map(w=>{const b=el("button",S.put.includes(w)?"picked":"balloon",R(w));b.style.touchAction="none";
+function gistBox(x,done){S.put??=[];const box=el("div","col"),P=gistParts(x),parts=P.seg;
+const place=(w,i)=>{if(S.a||i==null||S.put[i])return;if(w==x.ans[i]){S.put[i]=w;S.bad=0;cheer();if(x.ans.every((_,j)=>S.put[j]))done(!S.miss)}else S.miss=S.bad=1;draw()};
+const line=el("div","text",parts.map((p,i)=>R(p)+(i<x.ans.length?`<span class="drop" data-i="${i}">${S.put[i]?R(P.ans[i]):`(${i+1})`}</span>`:"")).join(""));
+line.innerHTML=line.innerHTML.replace(/([。？！]」?<\/span>)(?=.)/g,"$1<br>");
+const bank=row(...x.bank.map(w=>{const b=el("button",S.put.includes(w)?"picked":"balloon",R(P.ans[x.ans.indexOf(w)]??w));b.style.touchAction="none";
 b.onpointerdown=e=>{e.preventDefault();const g=b.cloneNode(true),x0=e.clientX,y0=e.clientY;g.className="ghost";document.body.append(g);
 const mv=v=>{g.style.left=v.clientX+"px";g.style.top=v.clientY+"px"};mv(e);
 const up=v=>{removeEventListener("pointermove",mv);removeEventListener("pointerup",up);removeEventListener("pointercancel",up);g.remove();if(v.type=="pointercancel")return;
 let t=document.elementFromPoint(v.clientX,v.clientY)?.closest(".drop");if(!t&&Math.hypot(v.clientX-x0,v.clientY-y0)<10)t=line.querySelector(`[data-i="${x.ans.findIndex((_,j)=>!S.put[j])}"]`);
 if(t)place(w,+t.dataset.i)};
 addEventListener("pointermove",mv);addEventListener("pointerup",up);addEventListener("pointercancel",up)};return b}));
-box.append(line,bank,txt(S.a?"大意完成了！🎉":S.bad?"再想一想，提示：回課文找一找":`提示：第一個答案是「${x.ans[0][0]}」開頭`,"say"));return box}
+box.append(line,bank,txt(S.a?"大意完成了！🎉":S.bad?"再想一想，提示：回課文找一找":"提示：讀一讀句子的意思","say"));return box}
 function fixBox(x,done){const box=el("div","col"),m=x.fix.match(/^(.*)\{(.)\}(.*)$/),line=row();line.classList.add("chars");
 const all=[...m[1],m[2],...m[3]],bad=[...m[1]].length;
-all.forEach((c,i)=>{const ok=S.found&&i==bad;line.append(btn(R(i==bad?(S.a?x.right:`${c}[${D[x.right]}]`):c),()=>{if(S.found)return;if(i==bad)S.found=1;else S.miss=1,S.msg=1;draw()},ok?"on":""))});
+all.forEach((c,i)=>{const ok=S.found&&i==bad;line.append(btn(R(i==bad?(S.a?x.right:`${c}[${D[x.right]}]`):c),()=>{if(S.found)return;if(i==bad){S.found=1;cheer()}else S.miss=1,S.msg=1;draw()},ok?"on":""))});
 box.append(line);if(S.found)box.append(txt("應該改成哪一個字？","note"),choice(x.o,f=>done(f&&!S.miss),true));else box.append(txt(S.msg?"這個字沒有錯，再找找看":"　","say"));return box}
-const GATES=[["填國字",fillW],["填注音",fillZ],["選國字",pick],["句型變化",()=>PAT.flatMap(p=>p[3]())],
-["標點符號",PQ],["大意和改錯",gistFix],["篇章理解",whole],["閱讀四層次",()=>RD],["說話練習",speaking]];
+const USE=[["「小路長又長。」這句話表示小路怎麼樣？","很長很長","很寬很寬","很短很短","很彎很彎"],["春天來了，公園裡的花朵都□了。□要填什麼？","開","走","飛","掉掉"],["「我向老師揮揮手。」句中的「向」是什麼意思？","朝著某個方向","跟著走","很像","方向相反"],["「那一頭有一座小橋。」「那一頭」指的是什麼？","比較遠的另一端","人的頭","自己腳下","最前面的開頭"],["看到行人走在斑馬線上，開車的人應該怎麼做？","停下來讓行人先走","按喇叭叫人快跑","加快速度開過去","慢慢開到行人旁邊"],["「我從頭到尾看完這本書。」表示什麼？","整本都看完了","只看了第一頁","只看了封面","從中間開始看"],["紅燈亮了，我們要□下來。□要填什麼？","停","跑","跳","衝"],["「蝴蝶在花朵上飛來飛去。」蝴蝶在做什麼？","在花叢中飛舞","在水裡游泳","在地上睡覺","在樹上睡覺"],["「小明慢慢的走在路上。」「慢慢的」是在說什麼？","走路的速度","路的長短","花的顏色","走路的方向"],["迷路的時候，最好找誰幫忙？","警察或老師","路邊的小狗","不認識的陌生人的車","自己一直亂走"],["「老師說故事，大家聽得很專心。」大家在做什麼？","安靜聽故事","大聲聊天","到操場跑步","各自看別的書"],["「白雲在天上飄。」「飄」讓人覺得白雲怎麼樣？","輕輕的移動","重重的落下","快快的爆開","一直停著不動"]],SENT=[["「我從家裡走到學校。」出發的地方是哪裡？","家裡","學校","路上","公園"],["「路邊開了白花和紅花。」哪一句和它意思相同？","路邊有白色和紅色的花。","路邊只有白花。","路邊沒有開花。","路邊有白色和紅色的房子。"],["「小路彎彎曲曲的。」這條路是什麼樣子？","轉來轉去不直","又直又寬","上面都是水","很直很平"],["「爺爺每天在公園散步。」爺爺在哪裡散步？","公園","學校","市場","球場"],["哪一句話的順序是正確的？","蝴蝶在花朵上飛舞。","花朵蝴蝶上在飛舞。","飛舞在蝴蝶上花朵。","蝴蝶飛舞花朵上在。"],["「老師向我們揮手。」誰在揮手？","老師","我們","路人","同學"],["「花開了，好香啊！」這句話在稱讚花的什麼？","味道","大小","價錢","顏色"],["「我一直走到路的那一頭。」意思是什麼？","走到路的另一端","走到一半就回家","站在原地不動","走回原來的地方"]],LINK=[["春天來了，","花朵都開了。"],["看見紅燈亮了，","就要停下來。"],["別人幫助我，","我要說謝謝。"],["天上下起雨，","我趕快撐起雨傘。"]];
+const GATES=[["字音字形",()=>gWord()],["語詞運用",()=>gUse()],["句子和標點",()=>gSent()],["閱讀理解",()=>gRead()],["篇章理解",()=>gDoc()],["生活應用",()=>gLife()]];
 const DECK={};
-function deal(g){const pool=GATES[g][1]();let d=DECK[g]||[];const now=d.splice(0,10);if(now.length<10){d=mix(pool.map((_,i)=>i).filter(i=>!now.includes(i)));now.push(...d.splice(0,10-now.length))}DECK[g]=d;const l=now.map(i=>pool[i]);return g==5?mix([...some(gist(),2),...some(fix(),8)]):l}
-function quiz(){if(S.g==null){add(txt("選一關挑戰，每次十題，題目會輪流換","big"));const g=el("div","grid");GATES.forEach(([n],i)=>g.append(btn(R(n)+"<br>"+(total[i]?"⭐".repeat(total[i]):"☆☆☆"),()=>{S={g:i,i:0,n:0,l:deal(i)};draw()},"big")));add(g);return}
+function deal(g){const pool=GATES[g][1]();let d=DECK[g]||[];const now=d.splice(0,5);if(now.length<5){d=mix(pool.map((_,i)=>i).filter(i=>!now.includes(i)));now.push(...d.splice(0,5-now.length))}DECK[g]=d;const l=now.map(i=>pool[i]);return GATES[g][0]=="大意和改錯"?mix([...some(gist(),1),...some(fix(),4)]):l}
+function quiz(){if(S.g==null){add(txt("選一關挑戰，每次五題，題目會輪流換","big"));const g=el("div","grid");GATES.forEach(([n],i)=>g.append(btn(R(n)+"<br>"+(total[i]?"⭐".repeat(total[i]):"☆☆☆"),()=>{S={g:i,i:0,n:0,l:deal(i)};draw()},"big")));add(g);return}
 const L=S.l;if(S.i>=L.length){const k=S.n/L.length,star=k>=.9?3:k>=.6?2:1;total[S.g]=star;if(!S.p){S.p=1;party(90);say(`得到${S.pt||0}分，繼續加油`)}add(el("div","big","⭐".repeat(star)),txt(`得到 ${S.pt||0} 分！`,"big hi"),txt(star==3?"太棒了！":star==2?"很好，繼續加油！":"有進步，再試一次！","big"),btn(R(S.mini?"回到學習":"回到關卡"),()=>{S={};draw()},"on"));return}
-let board;const x=L[S.i],next=()=>{stop();S={g:S.g,i:S.i+1,n:S.n,l:L,pt:S.pt,mini:S.mini};draw()},done=first=>{S.a=1;if(first)S.n++;S.pt=(S.pt||0)+(first?10:5)};
+let board;const x=L[S.i],next=()=>{stop();S={g:S.g,i:S.i+1,n:S.n,l:L,pt:S.pt,mini:S.mini};draw()},done=first=>{S.a=1;if(first)S.n++;};
 const nx=btn(R("下一題"),next,"on");if(!S.a)nx.style.visibility="hidden";
-const box=col(txt(`${x.t}　${S.i+1} / ${L.length}　🏅 ${S.pt||0} 分`,"note hi"),txt(x.q,"center big"));
+const box=col(txt(`${x.t}　${S.i+1} / ${L.length}`,"note hi"),txt(x.q,"center big"));
 if(x.svg)box.append(el("div","glyph",x.svg));
+if(x.match)box.append(matchBox(x,first=>{done(first);nx.style.visibility="visible"}),fb());
 if(x.gist)box.append(gistBox(x,first=>{done(first);nx.style.visibility="visible"}));
 if(x.fix)box.append(fixBox(x,done),fb());
 else if(x.o)box.append(choice(x.o,done),fb());
@@ -236,19 +276,58 @@ if(x.w){const msg=txt(S.a?"答對了！🎉":"在格子裡照筆順寫出缺少�
 if(x.re)box.append(speak(x,first=>{done(first);nx.style.visibility="visible"}),btn(R("跳過"),next));
 box.append(row(nx));x.w?add(split(box,board)):x.p?withText(x.p,box,x.ev):add(box)}
 // 錄音＋語音辨識評分
-function speak(x,pass){const box=el("div","col"),info=txt(x.read?"按麥克風，把這一句唸出來":"按麥克風，說完整的一句話。例："+x.e,"note result"),au=el("audio");au.controls=true;au.hidden=true;let tries=0;
-const b=btn("🎤 "+R("開始說"),async()=>{if(listening){listening.stop();return}
-const SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR){info.innerHTML=R("這個瀏覽器不能辨識語音，請改用電腦版的瀏覽器");return}
-window.speechSynthesis?.cancel();const r=listening=new SR();r.lang="zh-TW";let got="";
-r.onresult=e=>got=[...e.results].map(v=>v[0].transcript).join("");
-r.onerror=()=>info.innerHTML=R("沒有聽到，請確認麥克風和網路");
-r.onend=()=>{listening=null;stop();b.innerHTML="🎤 "+R("再說一次");if(!got)return;tries++;const t=got.replace(/[\s，。！？、,.!?]/g,"");
-let ok,score;if(x.read){const a=[...x.read.replace(/[^\u3400-\u9fff]/g,"")],b=[...t],d=Array(b.length+1).fill(0);for(const c of a){let p=0;for(let j=1;j<=b.length;j++){const q=d[j];d[j]=b[j-1]==c?p+1:Math.max(d[j],d[j-1]);p=q}}score=Math.round(200*d[b.length]/(a.length+b.length));ok=score>=70}else{ok=new RegExp(x.re).test(t);score=!ok?40:t.length>=10?100:t.length>=7?90:80}
-info.innerHTML="你說："+got+"<br>"+R("得分")+" "+score+"　"+R(x.read?(ok?"唸得很好":"再唸一次，唸清楚一點"):(ok?"句型說對了":"句型還不對，再試一次"));if(ok){cheer();if(!S.a)pass(tries==1)}};
-r.start();b.innerHTML="⏹ "+R("說完了");
-// 手機同時錄音會干擾辨識，只在電腦保留錄音回放
-if(!/Android|iPhone|iPad/.test(navigator.userAgent))try{const st=await navigator.mediaDevices.getUserMedia({audio:true});if(listening!=r){st.getTracks().forEach(t=>t.stop());return}const parts=[];rec=new MediaRecorder(st);rec.ondataavailable=e=>parts.push(e.data);rec.onstop=()=>{st.getTracks().forEach(t=>t.stop());au.src=URL.createObjectURL(new Blob(parts,{type:parts[0]?.type}));au.hidden=false};rec.start()}catch(e){}},"big");
-box.append(b,info,au);return box}
+function speak(x,pass){const box=el("div","col"),info=txt(x.read?(x.read==TEXT.join("")?"整篇唸完，再按「說完了」":"只唸黃色這一句，唸完按「說完了」"):"按麥克風，說完整的一句話。例："+x.e,"note result"),au=el("audio"),cv=el("canvas","wave");au.controls=true;au.hidden=true;cv.width=360;cv.height=80;let tries=0;
+const mobile=/Android|iPhone|iPad/.test(navigator.userAgent),android=/Android/.test(navigator.userAgent);
+const why=()=>window.self!==window.top?"預覽畫面不能開麥克風，請用瀏覽器打開網站網址":location.protocol=="file:"?"請從網站網址打開，不要直接開下載的檔案":!navigator.mediaDevices?"這個瀏覽器不能錄音，請改用其他瀏覽器":"麥克風被擋住了：請按網址旁的鎖頭，把麥克風改成允許";
+// 聲紋：有聲音資料就照音量畫，沒有就畫動畫
+function wave(an,level){const g=cv.getContext("2d"),h=Array(36).fill(4),buf=an&&new Uint8Array(an.fftSize);let n=0;cv.classList.add("live");
+const iv=setInterval(()=>{let v;if(an){an.getByteTimeDomainData(buf);v=Math.min(1,Math.sqrt(buf.reduce((a,c)=>a+(c-128)**2,0)/buf.length)/25)}else v=.2+Math.random()*.6;
+level&&an&&level(v);h.shift();h.push(6+v*70);g.clearRect(0,0,360,80);g.fillStyle="#d0342c";h.forEach((y,i)=>g.fillRect(i*10+2,40-y/2,6,y));
+if(++n%12==0){const t=box.querySelector(".sec");if(t)t.textContent=n/12|0}if(n%24==0)navigator.vibrate?.(90)},1000/12);
+navigator.vibrate?.(300);return()=>{clearInterval(iv);navigator.vibrate?.(0);cv.classList.remove("live")}}
+function grade(got,heard,err){if(!got){info.innerHTML=R(heard?"聲音有錄到，但電腦沒有辨識出文字，所以沒辦法評分。可以按播放聽聽看":"沒有聽到聲音，請靠近麥克風再試一次")+(err?`<br><small>（${err}）</small>`:"")+(location.protocol=="file:"?"<br><small>"+R("直接打開下載的檔案，每次都會再問麥克風，請從網站網址打開")+"</small>":"");return}
+tries++;const t=got.replace(/[\s，。！？、：「」,.!?]/g,"");let ok,score,detail="";
+if(x.read){let goal=x.read,more=false;const count=v=>v.replace(/\[[^\]]+\]|[^\u3400-\u9fff]/g,"").length,full=TEXT.join("");
+if(goal!=full&&t.length>count(goal)*1.4){goal=full;more=true}
+const src=[...goal.replace(/\[[^\]]+\]/g,"")],idx=src.map((c,i)=>/[\u3400-\u9fff]/.test(c)?i:-1).filter(i=>i>=0),a=idx.map(i=>src[i]),c=[...t];
+// 同音字算唸對（電腦常寫成同音的別字）
+const same=(p,q)=>p==q||(D[p]&&D[p]==D[q])||["他她牠它","的得地","在再"].some(g=>g.includes(p)&&g.includes(q));
+const d=Array.from({length:a.length+1},()=>Array(c.length+1).fill(0));for(let i=a.length-1;i>=0;i--)for(let j=c.length-1;j>=0;j--)d[i][j]=same(a[i],c[j])?d[i+1][j+1]+1:Math.max(d[i+1][j],d[i][j+1]);
+const good=new Set();for(let i=0,j=0;i<a.length&&j<c.length;){if(same(a[i],c[j])){good.add(idx[i]);i++;j++}else if(d[i+1][j]>=d[i][j+1])i++;else j++}
+const wrong=idx.filter(i=>!good.has(i));score=Math.round(100*good.size/Math.max(a.length,c.length));const rest=idx.filter(i=>i>Math.max(-1,...good)).length;ok=score>=70;
+const marked=src.map((h,i)=>wrong.includes(i)?`<span class="bad">${R(h+"["+read(h,src[i-1],src[i+1])+"]")}</span>`:/[\u3400-\u9fff]/.test(h)?R(h+"["+read(h,src[i-1],src[i+1])+"]"):h).join("");
+detail=(more?R("你唸的超過一句，改用全文評分")+"<br>":"")+R(`共${a.length}個字，唸對${good.size}個`)+(rest?R(`，後面還有${rest}個字沒唸到`):"")+(wrong.length?"，"+R("紅色的字唸錯或漏掉了")+"<br>"+marked:"")}
+else{ok=new RegExp(x.re).test(t);score=!ok?40:t.length>=10?100:t.length>=7?90:80;detail=R(!ok?"錯的地方：沒有用到題目要的句型或語詞":score<100?"句型對了，再說長一點可以更高分":"句型對了，句子也很完整")}
+info.innerHTML='<b class="hi big">'+score+" "+R("分")+"</b>　"+R(ok?"很好！":"再試一次！")+"<br>"+detail+"<br><small>"+R("電腦聽到")+"："+got+"</small>";if(ok&&!(S.l&&S.a)){cheer();if(!S.a)pass(tries==1)}}
+// score=true 錄音並評分；false 只錄音重聽
+function make(label,icon,score){const b=btn(icon+" "+R(label),async()=>{if(listening){listening.end();return}
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition;window.speechSynthesis?.cancel();au.hidden=true;
+let want=true,dead=false,heard=false,err="",fatal="",kept="",cur="",r,m,st,off,ctx;
+const free=()=>{st&&st.getTracks().forEach(t=>t.stop());ctx&&ctx.close();ctx=null};
+const close=()=>{dead=true;want=false;off&&off();if(m&&m.state!="inactive")m.stop();else free();listening=null;b.innerHTML=icon+" "+R(label)};
+const finish=()=>{if(dead)return;close();if(fatal)info.innerHTML=R(fatal);else if(!score)info.innerHTML=R("錄好了，按播放聽聽看");else if(!SR)info.innerHTML=R("已經錄好。這個瀏覽器不能評分，可以播放聽聽看");else grade(kept+cur,heard,err);refit()};
+listening={end(){want=false;if(!r)return finish();try{r.stop()}catch(e){}setTimeout(finish,1500)},abort(){close();try{r&&r.abort()}catch(e){}}};
+const AC=window.AudioContext||window.webkitAudioContext;if(AC)ctx=new AC();
+info.innerHTML=R("正在開啟麥克風，如果有詢問請按「允許」");
+const once=location.protocol=="file:"&&score&&SR;
+try{if(!once)st=await navigator.mediaDevices.getUserMedia({audio:true})}catch(e){if(!dead){close();free();info.innerHTML=R(why())}return}
+if(dead||!want){free();if(!dead)close();return}
+let an=null;
+// 手機的語音辨識和錄音不能同時用麥克風，評分時先放開麥克風
+if(once||mobile&&score&&SR){free();st=null}else{const parts=[];m=new MediaRecorder(st);m.ondataavailable=e=>parts.push(e.data);m.onstop=()=>{free();au.src=URL.createObjectURL(new Blob(parts,{type:parts[0]?.type}));au.hidden=false};m.start();
+if(ctx){ctx.resume();an=ctx.createAnalyser();an.fftSize=512;ctx.createMediaStreamSource(st).connect(an)}}
+let begun=false;const begin=()=>{if(begun||dead)return;begun=true;off=wave(an,v=>{if(v>.2)heard=true});info.innerHTML="🔴 "+R("請開始唸")+' <b class="sec">0</b> '+R("秒");const o=off;off=()=>{o();b.classList.remove("recording")};b.classList.add("recording")};
+b.innerHTML="⏹ "+R("說完了");
+if(!score||!SR){begin();return}
+info.innerHTML=R("準備中，請稍等");setTimeout(()=>want&&!once&&begin(),2500);
+// 辨識停頓時會自己結束，沒按「說完了」就接著聽
+const go=()=>{r=new SR();r.lang="zh-TW";r.continuous=!android;r.interimResults=true;
+r.onaudiostart=begin;
+r.onresult=e=>cur=[...e.results].map(v=>v[0].transcript).join("");
+r.onerror=e=>{err=e.error;if(["not-allowed","service-not-allowed","audio-capture"].includes(e.error))fatal=why();if(e.error=="network")fatal="語音評分需要網路，請檢查網路再試一次"};
+r.onend=()=>{kept+=cur;cur="";if(dead)return;if(want&&!fatal)setTimeout(()=>want&&!dead&&go(),150);else finish()};
+try{r.start()}catch(e){fatal="麥克風忙碌中，請再按一次";finish()}};go()},"big");return b}
+box.append(make("開始錄音","🎤",true));if(mobile)box.append(make("錄音重聽","⏺",false));box.append(cv,info,au);return box}
 
 const ART={"拍":"r🧒110,190,100 👏205,140,80 🎵285,80,45 👦320,195,80","手":"r🖐200,190,150 ✨100,80,40 ✨310,100,40","左":"d👈90,150,90 🧒220,190,100 🎈140,90,50","右":"d🧒180,190,100 👉310,150,90 🎈260,90,50","你":"r🧒100,190,100 👉200,160,70 🧑300,190,100","他":"d🧒70,190,90 👉150,160,60 👦320,190,90 💭240,80,60","也":"r🧒110,190,90 👏110,90,55 👧290,190,90 👏290,90,55","上":"d🌳200,200,170 🐦200,60,55 ⬆️320,100,60","下":"d🌳200,180,160 🐶200,220,55 ⬇️320,150,60","這":"r🧒100,190,100 👇210,120,60 🎁220,200,70","是":"r👩‍🏫90,190,100 🍎210,150,70 ⭕310,110,80","誰":"r🧒100,190,100 ❓200,100,80 👤310,190,100","的":"r👧120,190,100 🧢135,95,55 💗250,130,50","我":"r🧒200,200,120 👈290,140,60 😊120,80,50","分":"r🧒80,190,90 🍪160,150,50 🍪240,150,50 👧320,190,90","好":"d👧130,190,100 🤝205,160,60 👦280,190,100 💗205,70,50","了":"r📝150,180,100 ✅260,130,80 😊330,80,50","啊":"d🧒120,190,100 😮230,110,70 🌈300,90,80","多":"r📚90,190,80 📚170,190,80 📚250,190,80 📚330,190,80 📚130,120,70 📚210,120,70","個":"r⚽200,190,110 ☝️310,120,60","秋":"d🍂80,80,50 🍁160,130,45 🌳310,190,130 🍂220,200,45","千":"n✨40,60,25 ⭐90,110,30 ⭐150,50,28 ✨210,100,30 ⭐260,40,25 ⭐330,90,32 ✨370,150,28 🧒200,210,70","和":"d👦130,190,100 🤝200,165,50 👧270,190,100","玩":"d🧒90,190,90 ⚽180,210,45 👧300,190,90 🪁240,80,70","陪":"r👨90,190,110 📖190,180,60 🧒280,200,85 💗200,70,45","高":"m🧒60,210,45 ⬆️330,110,70","山":"m🌲70,210,60 🌲330,210,60 ☀️330,60,50","到":"d🏃110,190,90 ➡️210,170,50 🏁320,190,100","大":"d🐘190,210,170 🐜340,215,25","海":"s⛵130,130,70 🐬270,190,70 ☀️340,50,50","朋":"d🧒130,190,100 👧260,190,100 🎈195,90,60","友":"d👦110,190,90 🤕230,200,70 🩹180,140,40 👧300,190,90","們":"d🧒70,190,80 👧150,190,80 👦230,190,80 🧑310,190,80","起":"d🤸90,190,80 🤸200,190,80 🤸310,190,80 🎵200,60,40","子":"r👦120,200,140 📏230,180,100 🧒320,200,70","小":"d🐶200,215,45 🌳80,190,150 🔍260,160,50","課":"r👩‍🏫70,190,100 📋170,100,90 🧒260,200,70 👧340,200,70","兩":"r✋130,160,90 🤚270,160,90","人":"d🚶80,190,90 🚶‍♀️190,190,90 🧓300,190,90","拉":"d👩120,190,120 🤝200,170,55 🧒270,200,80","看":"d🧒100,190,100 👀190,100,55 🌷310,200,90","找":"r🧒100,190,90 🔍190,160,70 🛋️300,180,90 👟330,220,35","隻":"d🌳170,200,170 🐦190,80,50","青":"d🐄200,200,110 🌿90,215,55 🌿320,215,55","蛙":"s🐸190,180,110 🪷190,220,80 🎵290,90,45","開":"r🎁200,200,100 🤩90,160,70 🎉310,100,70","心":"d🚸80,120,70 🚗320,200,80 🧒170,195,80 👀170,90,40","比":"d🏃90,190,90 🏃‍♀️200,190,90 🏁320,190,90 🏆200,70,50","門":"d🏫200,190,170 🚪200,200,50","裡":"r🎒200,210,180 ✏️170,160,50 📕235,170,50","外":"r🪟200,180,170 🌧️200,110,70 🧒60,210,70","有":"r🧒130,190,100 📕215,160,70 ✨300,90,50","什":"r🧒110,190,100 ❓200,90,70 🎁280,190,90","麼":"d🧒110,200,90 😮220,150,60 🌤️280,70,100","不":"d🧍110,210,160 🧒280,210,80 ↕️200,130,60","同":"r🏫200,80,70 🧒120,200,90 🧒280,200,90 🟰200,170,40","早":"d🌅200,110,130 🧒110,210,80 👋170,160,35 👩‍🏫300,210,80","晚":"n🌙310,70,70 🏠120,190,110 🛏️280,200,80","王":"r🤴200,190,140 👑200,55,55 🏰340,150,70","主":"d🧑110,190,120 🦮250,210,90 💗180,80,40","又":"d🍉130,190,140 🍉300,210,60","路":"d🛤️200,200,170 🚶110,190,70 🌼320,215,45","長":"d🐍100,210,80 ➖190,210,90 ➖270,210,90 📏200,110,80","白":"d☁️130,80,100 🐑260,200,100 🕊️310,90,50","花":"d🌷90,200,80 🌻200,190,100 🌷310,200,80 🦋250,80,45","紅":"d🌹110,200,90 🍎220,200,80 🚒320,200,80","走":"d🚶120,190,110 👣240,215,50 👣320,215,40","在":"r🛏️200,200,160 🐱200,120,70","向":"d🌻110,200,110 ➡️220,130,60 ☀️330,80,80","說":"r👧100,190,100 💬200,90,90 👂290,160,60 🧒340,200,70","朵":"d🌸200,190,130 ☝️300,160,60","從":"d🏠70,180,100 🚶190,190,80 ➡️270,180,45 🏫350,180,80","頭":"r🧒200,230,190 👇200,60,60","那":"d🧒60,210,90 👉140,160,60 ⛰️330,150,90 🚩330,90,45"};
 const BG={d:["#cfe9f7","#a9d18e"],r:["#fdf0d5","#d9b98a"],s:["#cfe9f7","#5aa9d6"],n:["#27365f","#3f5a45"],m:["#cfe9f7","#a9d18e"]};
@@ -261,6 +340,107 @@ for(let i=0;i<n;i++){const p=document.createElement("span");p.textContent=["🌸
 setTimeout(()=>box.remove(),2600)}
 // 人名加專名號
 const R0=R;R=s=>String(s).split(/((?:小明|小美|小安|小華)[，。！？：、」）]*)/).map((v,i)=>{if(!(i%2))return v?R0(v):"";return`<span class="nw"><span class="pn">${R0(v.slice(0,2))}</span>${v.slice(2)}</span>`}).join("");
+
+// 字級自動放到最大又不超出畫面；同一題只算一次，作答後不跳動
+const FIT={};
+const fitKey=()=>[innerWidth,innerHeight,tab,S.g,S.i,S.j,S.g==null?S.n:"",S.k,S.m,S.other,S.all,S.mini,S.l&&S.i>=S.l.length,S.lv,S.q?.q,S.q?.p].join();
+const over=()=>$.scrollHeight>$.clientHeight+1||$.scrollWidth>$.clientWidth+1;
+function fit(){const key=fitKey();let c=FIT[key];const set=(f,m)=>{$.style.fontSize=f+"px";$.style.setProperty("--m",m)};
+if(c){set(...c);if(!over())return}
+const p=innerHeight>innerWidth,max=Math.min(46,innerWidth/(p?14:28));let m=1,f;
+for(;;){let lo=7,hi=max;for(let i=0;i<9;i++){const mid=(lo+hi)/2;set(mid,m);over()?hi=mid:lo=mid}f=lo;set(f,m);if((f>=17&&!over())||m<=.5)break;m-=.1}
+FIT[key]=[f,m]}
+const refit=()=>{delete FIT[fitKey()];fit()};
+let SCORE=0;
+const radSay=(h,pre,msg)=>{const[rad,a,b]=PART[h],n=SD[h].length,t=`${rad}部${n-b+a}畫，共${n}畫`;if(msg)msg.innerHTML=R(t);setTimeout(()=>say(pre+t,.9),900)};
+// 連連看
+const zyText=t=>/^[˙ㄅ-ㄩˊˇˋ]+$/.test(t)?`<span class="bpm">${zy(t)}</span>`:R(t);
+function matches(){const make=(name,q,key,left,right)=>{const seen=new Set(),l=mix(W).filter(w=>{const k=key(w);if(seen.has(k))return false;seen.add(k);return true}).slice(0,4);return{t:"連連看",q,match:l.map(w=>[left(w),right(w)])}};
+return[0,1,2].flatMap(()=>[make("音","連一連：國字和注音",w=>D[w[0]],w=>bare(w[0]),w=>D[w[0]]),make("部","連一連：國字和部首",w=>PART[w[0]][0],w=>bare(w[0]),w=>PART[w[0]][0]+"部"),make("義","連一連：語詞和意思",w=>w[1],w=>w[1],w=>w[2].replace(/\[[^\]]+\]/g,"").replaceAll(w[0],"▢"))])}
+function matchBox(x,done){S.left??=mix([0,1,2,3].slice(0,x.match.length));S.right??=mix(S.left);S.got??=[];
+const box=el("div",x.long?"match long":"match"),btns=[[],[]];
+const tap=(side,i)=>{if(S.a||S.got.includes(i))return;if(side==0){S.sel=i;S.bad=0}else if(S.sel==null)return;else if(x.match[S.sel][1]==x.match[i][1]){S.got.push(S.sel);S.sel=null;S.bad=0;cheer();if(S.got.length==x.match.length)done(!S.miss)}else S.miss=S.bad=1;draw()};
+S.left.forEach((i,row)=>{const j=S.right[row];[[0,i],[1,j]].forEach(([side,k])=>{const hit=side==0?S.got.includes(k):S.got.some(g=>x.match[g][1]==x.match[k][1]);const b=btn(zyText(x.match[k][side]),()=>tap(side,k),hit?"ok":side==0&&S.sel==k?"on":"");btns[side][k]=b;box.append(b)})});
+setTimeout(()=>{if(!box.isConnected)return;const s=sv("svg",{});S.got.forEach(g=>{const a=btns[0][g],b=btns[1][x.match.findIndex(v=>v[1]==x.match[g][1])];s.append(sv("line",{...(innerWidth>innerHeight&&!x.long?{x1:a.offsetLeft+a.offsetWidth/2,y1:a.offsetTop+a.offsetHeight,x2:b.offsetLeft+b.offsetWidth/2,y2:b.offsetTop}:{x1:a.offsetLeft+a.offsetWidth,y1:a.offsetTop+a.offsetHeight/2,x2:b.offsetLeft,y2:b.offsetTop+b.offsetHeight/2}),stroke:"#3f8f3a","stroke-width":6,"stroke-linecap":"round"}))});box.append(s)},0);
+return box}
+// 句子填充
+function fills(){const pool=W.map(([h,w,m,e])=>[h,e.replace(/\[[^\]]+\]/g,"")]).filter(([h,e])=>e.split(h).length==2);
+return Array.from({length:10},()=>{const l=mix(pool).slice(0,3),ans=l.map(v=>v[0]);return{t:"句子填充",q:"把生字拉進句子裡（也可以點一點）",gist:l.map(([h,e])=>e.replace(h,"{}")).join(""),ans,bank:mix([...ans,...mix(W.map(w=>w[0]).filter(c=>!ans.includes(c))).slice(0,2)])}})}
+
+// 整句判讀：先看整句決定讀音，再把同一個語詞包在一起，不從中間換行
+const SEG=window.Intl&&Intl.Segmenter?new Intl.Segmenter("zh-Hant",{granularity:"word"}):null;
+const CJK=/[\u3400-\u9fff]/;
+// 語詞對應的讀音（台灣讀音）：語詞＝各字讀音，空白代表照原規則
+const WORDS={"很重":["","ㄓㄨㄥˋ"],"麼重":["","ㄓㄨㄥˋ"],"暖和":["","˙ㄏㄨㄛ"],"和氣":["ㄏㄜˊ","˙ㄑㄧ"],"和局":["ㄏㄜˊ"],"大又重":["","","ㄓㄨㄥˋ"],"重量":["ㄓㄨㄥˋ"],"兩種":["","ㄓㄨㄥˇ"],"答應":["ㄉㄚ","ㄧㄥˋ"],"考卷":["","ㄐㄩㄢˋ"],"謝謝":["","˙ㄒㄧㄝ"],"看看":["","˙ㄎㄢ"],"想想":["","˙ㄒㄧㄤ"],"聽聽":["","˙ㄊㄧㄥ"],"試試":["","˙ㄕ"],"地方":["","˙ㄈㄤ"],"告訴":["","˙ㄙㄨ"],"清楚":["","˙ㄔㄨ"],"喜歡":["",""],"一年級":["ㄧ"],"好奇":["ㄏㄠˋ"],"長大":["ㄓㄤˇ"],"長得":["ㄓㄤˇ","˙ㄉㄜ"],"得到":["ㄉㄜˊ"],"種花":["ㄓㄨㄥˋ"],"睡覺":["","ㄐㄧㄠˋ"],"覺得":["ㄐㄩㄝˊ","˙ㄉㄜ"],"音樂":["","ㄩㄝˋ"],"重新":["ㄔㄨㄥˊ"],"好吃":["ㄏㄠˇ"],"沿著":["","˙ㄓㄜ"],"假日":["ㄐㄧㄚˋ"],"數一數":["ㄕㄨˇ","","ㄕㄨˇ"],"數東西":["ㄕㄨˇ"],"數小動物":["ㄕㄨˇ"],"教大家":["ㄐㄧㄠ"],"空地":["ㄎㄨㄥˋ"]};
+function units(s){const u=[];String(s).replace(/([\s\S])(\[[^\]]*\])?/gu,(m,c,z)=>{u.push({c,z:z?z.slice(1,-1):null});return""});
+const plain=u.map(v=>v.c).join("");
+for(const[w,zs] of Object.entries(WORDS))for(let i=plain.indexOf(w);i>=0;i=plain.indexOf(w,i+1))zs.forEach((z,k)=>{if(z&&!u[i+k].z)u[i+k].z=z});
+u.forEach((v,i)=>{if(CJK.test(v.c)&&!v.z)v.z=read(v.c,u[i-1]?.c,u[i+1]?.c)});return{u,plain}}
+function show(u,plain){const cut=new Set([0]);
+if(SEG)for(const g of SEG.segment(plain))cut.add(g.index);else u.forEach((_,i)=>cut.add(i));
+// 數詞、量詞和「一點一點」這類說法不拆開
+for(const m of plain.matchAll(/(一.又一.的?|一.|[兩三四五六七八九十].(?=[^，。]))/g))for(let i=m.index+1;i<m.index+m[0].length;i++)cut.delete(i);
+for(const m of plain.matchAll(/故事書|圖畫紙|作業本|小朋友|一會兒/g))for(let i=m.index+1;i<m.index+m[0].length;i++)cut.delete(i);
+const names=[...plain.matchAll(/小明|小美|小安|小華/g)].map(m=>m.index);names.forEach(i=>{cut.delete(i+1);cut.add(i)});
+u.forEach((v,i)=>{if(v.c=="\n"){cut.add(i);cut.add(i+1)}if(/[，。！？：、」』）；]/.test(v.c))cut.delete(i);if(/[「『（]/.test(u[i-1]?.c))cut.delete(i)});
+const one=v=>v.z&&v.z!="-"&&CJK.test(v.c)?`<span class="c">${v.c}${zy(v.z)}</span>`:v.c;
+let out="",word="";u.forEach((v,i)=>{if(cut.has(i)&&word){out+=`<span class="nw">${word}</span>`;word=""}
+if(names.includes(i))word+='<span class="pn">';word+=one(v);if(names.includes(i-1))word+="</span>"});
+return(out+(word?`<span class="nw">${word}</span>`:"")).replace(/(<span class="nw">)?\n(<\/span>)?/g,'<br><span class="gap"></span>')}
+R=s=>{const{u,plain}=units(s);return show(u,plain)};
+// 有空格的題目：用填好答案的整句判讀，再遮住答案
+const ann=s=>units(s).u.map(v=>v.c+(v.z&&CJK.test(v.c)?`[${v.z}]`:"")).join("");
+function hole(t,h){const full=units(t.replaceAll("▢",h));let i=0,out="";for(const c of t){const v=full.u[i];if(c=="▢"||c==h){out+="▢";i++}else{out+=c+(v.z&&CJK.test(c)?`[${v.z}]`:"");i++}}return out}
+function gistParts(x){const parts=x.gist.split("{}"),full=parts.reduce((a,p,i)=>a+p+(x.ans[i]||""),""),u=units(full).u,tag=v=>v.c+(v.z&&CJK.test(v.c)?`[${v.z}]`:"");let at=0;const seg=[],ans=[];
+parts.forEach((p,i)=>{seg.push(u.slice(at,at+=[...p].length).map(tag).join(""));if(i<x.ans.length)ans.push(u.slice(at,at+=[...x.ans[i]].length).map(tag).join(""))});return{seg,ans}}
+
+// 評量：依雙向細目表分四大類，每次五題，都放在句子或短文裡
+const RM=Object.fromEntries("手:手的動作|人:人|言:說話|口:嘴巴|水:水|走:走路|目:眼睛|虫:小動物|日:太陽和時間|足:腳|糸:絲線|艸:植物|木:樹木|頁:頭".split("|").map(v=>v.split(":"))),RC=Object.fromEntries("拍手 你人 他人 們人 誰言 課言 說言 啊口 海水 起走 拉手 找手 看目 蛙虫 早日 晚日 路足 紅糸 花艸 朵木 頭頁".split(" ").map(v=>[v[0],v.slice(1)]));
+const BAG={};
+function take(key,pool,k){let d=BAG[key]||[];if(d.length<k)d=[...d,...mix(pool.map((_,i)=>i).filter(i=>!d.includes(i)))];BAG[key]=d.slice(k);return d.slice(0,k).map(i=>pool[i])}
+const bareX=v=>v.replace(/[\u3400-\u9fff]/g,"$&[-]");
+const mc=(t,q,o)=>({t,q,o});
+function gWord(){const zi=()=>[...new Set(W.map(w=>D[w[0]]))];
+const tones=z=>{const base=z.replace(/[˙ˊˇˋ]/g,"");return [z,...mix(["","ˊ","ˇ","ˋ"].map(t=>base+t).filter(v=>v!=z)).slice(0,3)]};
+const zy3=SEN.map(([h,s])=>mc("句子裡的注音",`「${s.replace("▢",h).replaceAll(h,h+"[-]")}」裡的「${h}[-]」怎麼讀？`,tones(D[h])));
+const pickZ=SEN.map(([h,s,w])=>mc("讀句子選國字",hole(s.replaceAll("▢",h),h).replaceAll("▢",`▢（${D[h]}）`),[h,...w.split(",")].map(bareX)));
+const wr=SEN.map(([h,s])=>({t:"讀句子寫國字",q:hole(s.replaceAll("▢",h),h).replaceAll("▢",`▢（${D[h]}）`),w:h}));
+const RAD={"手":"腳的動作|嘴巴|眼睛","人":"手的動作|樹木|小動物","言":"吃東西|耳朵聽聲音|眼睛看東西","口":"手的動作|眼睛|耳朵","水":"火|土|風","走":"眼睛|手的動作|嘴巴","目":"耳朵|嘴巴|鼻子","虫":"植物|鳥|石頭","日":"月亮|下雨|火","足":"手|眼睛|嘴巴","糸":"木頭|植物|水","艸":"動物|石頭|水","木":"花草|石頭|火","頁":"腳|手|書本"};
+const rad=SEN.filter(([h])=>RC[h]).map(([h,s])=>mc("部首和字義",`「${h}」是「${RC[h]}」部，它和什麼有關？（${s.replace("▢",h)}）`,[RM[RC[h]],...RAD[RC[h]].split("|")]));
+return mix([...take("zy",zy3,1),...take("pk",pickZ,2),...take("wr",wr,1),...take("rd",rad,1)])}
+const parse=a=>a.map(([q,...o])=>({q,o}));
+function gUse(){const u=parse(USE).map(x=>({t:"語詞和語意",...x}));
+return[...take("use",u,4),...take("fill",fills(),1)]}
+function gSent(){const s=parse(SENT).map(x=>({t:"句子理解",...x}));
+const link={t:"句子接龍",q:"把前後兩句連起來",long:1,match:mix(LINK).slice(0,4)};
+const p=typeof PQ=="function"?take("pq",PQ(),2):[];
+const say=take("say",SAY.map(([q,re,e])=>({t:"說話表達",q,re,e})),1);
+return[...take("sent",s,p.length?1:2),...p,link,...say,...(p.length?[]:take("use2",parse(USE).map(x=>({t:"語詞和語意",...x})),1))].slice(0,5)}
+// 閱讀理解：同一篇短文依序考四個層次
+function gRead(){const n=take("read",PS.map((_,i)=>i),1)[0];return[0,1,2,4,5].map(j=>({...RD[n*6+j]}))}
+deal=g=>GATES[g][1]();
+// 閱讀分頁：只選四個層次，每一層輪流出不同短文的題目
+const LV4=["提取訊息","推論訊息","詮釋整合","比較評估"];
+reading=()=>{const lv=S.lv||0;S.q??=take("lv"+lv,RD.filter(r=>r.t==LV4[lv]),1)[0];const x=S.q,nx=btn(R("下一題"),()=>{S={lv};draw()},"on");if(!S.a)nx.style.visibility="hidden";
+withText(x.p,col(row(...LV4.map((n,i)=>btn(R(n),()=>{S={lv:i};draw()},i==lv?"on":""))),txt(x.q,"center big"),choice(x.o),fb(),row(nx)),x.ev)};
+// 閱讀與篇章：依學習內容出題
+const NP=[[{"t":"提取訊息","k":"t","q":"小美站在哪裡發呆？","o":["校門口","家門口","公園裡","教室裡"],"p":"放學時，天上下起雨。小美沒有帶傘，站在校門口發呆。小安撐著傘走過來，請她一起走。\n小路很窄，傘也很小。小安把傘往小美那邊移，自己的左肩都淋濕了。到了家門口，小美拿毛巾給他擦，兩個人都笑了。","ev":[["小美沒有帶傘，站在校門口發呆。"],"黃色的句子是找答案的線索。"]},{"t":"提取訊息","k":"t","q":"小安哪裡淋濕了？","o":["左肩","頭髮","鞋子","書包"],"p":"放學時，天上下起雨。小美沒有帶傘，站在校門口發呆。小安撐著傘走過來，請她一起走。\n小路很窄，傘也很小。小安把傘往小美那邊移，自己的左肩都淋濕了。到了家門口，小美拿毛巾給他擦，兩個人都笑了。","ev":[["小安把傘往小美那邊移，自己的左肩都淋濕了。"],"黃色的句子是找答案的線索。"]},{"t":"推論訊息","k":"u","q":"小美為什麼站著發呆？","o":["下雨沒帶傘，不知道怎麼回家","在等老師出來","忘了回家的路","看小鳥看得入迷"],"p":"放學時，天上下起雨。小美沒有帶傘，站在校門口發呆。小安撐著傘走過來，請她一起走。\n小路很窄，傘也很小。小安把傘往小美那邊移，自己的左肩都淋濕了。到了家門口，小美拿毛巾給他擦，兩個人都笑了。","ev":[["小美沒有帶傘，站在校門口發呆。"],"黃色的句子是找答案的線索。"]},{"t":"推論訊息","k":"u","q":"小安把傘移向小美，看得出他怎麼樣？","o":["很照顧朋友","拿不動雨傘","喜歡淋雨","走路不專心"],"p":"放學時，天上下起雨。小美沒有帶傘，站在校門口發呆。小安撐著傘走過來，請她一起走。\n小路很窄，傘也很小。小安把傘往小美那邊移，自己的左肩都淋濕了。到了家門口，小美拿毛巾給他擦，兩個人都笑了。","ev":[["小安把傘往小美那邊移，自己的左肩都淋濕了。"],"黃色的句子是找答案的線索。"]},{"t":"詮釋整合","k":"i","q":"哪一句最能說出這篇的大意？","o":["下雨天，小安和小美共撐一把傘回家","小美教小安摺雨傘","小路上開滿了花","兩個人比賽誰跑得快"],"p":"放學時，天上下起雨。小美沒有帶傘，站在校門口發呆。小安撐著傘走過來，請她一起走。\n小路很窄，傘也很小。小安把傘往小美那邊移，自己的左肩都淋濕了。到了家門口，小美拿毛巾給他擦，兩個人都笑了。","ev":[[],"整篇讀完，再想一想。"]},{"t":"詮釋整合","k":"d","q":"第二段主要在寫什麼？","o":["回家路上小安照顧小美","放學前老師叮嚀大家","小美去買新雨傘","兩人在教室等雨停"],"p":"放學時，天上下起雨。小美沒有帶傘，站在校門口發呆。小安撐著傘走過來，請她一起走。\n小路很窄，傘也很小。小安把傘往小美那邊移，自己的左肩都淋濕了。到了家門口，小美拿毛巾給他擦，兩個人都笑了。","ev":[[],"整篇讀完，再想一想。"]},{"t":"比較評估","k":"c","q":"小美拿毛巾給小安，和哪個做法最像？","o":["接受幫忙後，也關心幫助自己的人","拿到東西就轉身走開","嫌別人的傘太小","下次都不帶傘等人幫"],"p":"放學時，天上下起雨。小美沒有帶傘，站在校門口發呆。小安撐著傘走過來，請她一起走。\n小路很窄，傘也很小。小安把傘往小美那邊移，自己的左肩都淋濕了。到了家門口，小美拿毛巾給他擦，兩個人都笑了。","ev":[[],"整篇讀完，再想一想。"]}]],LIFE=[["卡片上寫著「祝你生日快樂！小美敬上」。這張卡片是誰寫的？","小美","收到卡片的人","老師","郵差"],["想寫卡片謝謝老師，開頭寫哪一個最好？","親愛的老師：","喂，老師！","老師拜拜","我寫完了"],["日記寫著「三月五日　星期二　晴」。「晴」是在記什麼？","天氣","心情","地點","人名"],["自我介紹時，哪一句最合適？","大家好，我叫小安，今年七歲。","大家好，你叫什麼名字？","今天天氣很好。","我要回家了。"],["爸爸的媽媽，我應該叫她什麼？","奶奶","外婆","阿姨","姑姑"],["媽媽的弟弟，我應該叫他什麼？","舅舅","叔叔","伯伯","姑丈"],["過年時對長輩說哪一句最合適？","祝您身體健康！","祝你考試一百分！","路上小心慢走。","對不起，打擾了。"],["在圖書館想借別人旁邊的椅子，應該怎麼做？","小聲詢問可以坐嗎","直接把椅子拖走","大聲叫他讓開","把他的書移到地上"],["吃飯時，長輩還沒動筷子，我應該怎麼做？","等長輩一起開動","先把愛吃的夾完","拿筷子敲碗","端著碗到處走"],["留言給媽媽說自己去哪裡，哪一張寫得最清楚？","媽媽，我去小安家，五點回來。兒子小明","我走了。","五點回來。","媽媽，我很喜歡小安。"],["收到阿公寄來的水果，打電話時可以先說什麼？","阿公，謝謝您寄水果給我們！","阿公，水果很重耶。","你是誰？","我正在看電視。"],["鄰居奶奶提很重的菜，哪個做法最好？","問她需不需要幫忙","假裝沒看見","叫她快一點走","站在路中間看"]];
+
+RD.push(...NP.flat());
+// 閱讀理解：同一篇考提取、推論、詮釋、比較
+gRead=()=>{const p=take("np",NP,1)[0],by=k=>mix(p.filter(x=>x.k==k));return[by("t")[0],by("u")[0],by("i")[0],by("u")[1],by("c")[0]].map(x=>({...x}))};
+// 篇章：自然段、大意、順序
+const gDoc=()=>take("doc",NP.flat().filter(x=>x.k=="d"||x.k=="i"||x.k=="t"),5).map(x=>({...x,t:x.k=="d"?"自然段":x.k=="i"?"大意和順序":"讀短文找訊息"}));
+const gLife=()=>take("life",LIFE,5).map(([q,...o])=>({t:"生活應用和禮貌",q,o}));
+// 情境題：參照學習扶助與縣市學力檢測的出題方式
+const SZ=[["天氣「晴[-]」朗，心「情[-]」也好。\n兩個引號裡的字，讀音是哪一組？","ㄑㄧㄥˊ、ㄑㄧㄥˊ","ㄐㄧㄥ、ㄐㄧㄥ","ㄑㄧㄥˊ、ㄑㄧㄣˊ","ㄐㄧㄥ、ㄑㄧㄣˊ"],["因「為[-]」下雨沒出門，弟弟以「為[-]」不用上學了。\n兩個「為[-]」的讀音依序是哪一組？","ㄨㄟˋ、ㄨㄟˊ","ㄨㄟˊ、ㄨㄟˊ","ㄨㄟˋ、ㄨㄟˋ","ㄨㄟˊ、ㄨㄟˋ"],["「家」是上下組合的字。下面哪一個字和它一樣是上下組合？","笑","問","到","園"],["「口」部的字常和嘴巴有關。下面哪一個引號裡的字，部首不是口部？","「知」道","「吃」飯","鳥「叫」","「唱」歌"]];const SW=[["下面哪一個「月」字，指的是天上的月亮？","明亮的「月」光","翻開「月」曆","火車「月」臺","三「月」五日"],["哥哥邊看電視邊寫功課，這樣「一心二用」，功課常常寫錯。\n「一心二用」最接近哪一個意思？","分心","懶惰","浪費","害羞"],["我們在山上看到一「棵棵」大樹。「棵棵」是什麼意思？","很多棵","只有一棵","剛好兩棵","一棵也沒有"],["媽媽說：「房間這麼亂，你可真會整理啊！」\n媽媽真正的意思是什麼？","要我把房間收好","稱讚我很會整理","請我把東西弄亂","想和我一起玩"]];const SS=[["下面哪一句最通順，沒有多餘的字詞？","我們應該早睡早起。","謝謝爸爸照顧我自己。","我想穿黃色的那件衣服的衣服。","老師帶我們大家一起去公園野餐。"],["「如果不下雨，我們就去打球。」\n哪一句和它意思相同？","下雨的話，我們不去打球。","我們去打球，天就不會下雨。","打球的時候一定會下雨。","不管下不下雨都要打球。"],["「這本書是爸爸或媽媽的。」\n哪一句和它意思相同？","書是爸、媽其中一人的。","書一定不是爸爸的。","書是爸、媽一起買的。","書一定不是媽媽的。"],["ㄅ開心游泳　ㄆ做暖身操　ㄇ換上泳衣\n要用「先……，接著……，然後……」說出來，順序是什麼？","ㄇㄆㄅ","ㄆㄅㄇ","ㄅㄇㄆ","ㄇㄅㄆ"],["冰店價目表：紅豆冰　小碗20元、大碗30元；\n芒果冰　小碗40元、大碗50元。\n小安有50元，想和妹妹一人吃一碗，可以怎麼買？","兩碗小的紅豆冰","兩碗大的紅豆冰","一大一小的芒果冰","兩碗小的芒果冰"]];const LZ=[["小樹苗「長[-]」高了，影子也變「長[-]」了。\n兩個「長[-]」的讀音依序是哪一組？","ㄓㄤˇ、ㄔㄤˊ","ㄔㄤˊ、ㄓㄤˇ","ㄓㄤˇ、ㄓㄤˇ","ㄔㄤˊ、ㄔㄤˊ"],["「足」部的字常和腳有關。下面哪一個引號裡的字，部首不是足部？","「走」路","馬「路」","「跑」步","「跳」高"]];const LW=[["「學習是一條長長的路。」這裡的「路」指的是什麼？","學習的過程","上學走的馬路","公園的小路","很遠的地方"],["爺爺說：「做事要一步一步來。」意思最接近哪一個？","按照順序，不要急","走路要踮腳尖","一次做完所有事","走一步就休息"]];const LS=[["「我沿著小路走，先經過花園，再經過小橋，最後到學校。」\n走到小橋以前，一定經過了哪裡？","花園","學校","公園","市場"],["下面哪一句的「把」改成「被」以後，意思沒有改變？","風把帽子吹走了→帽子被風吹走了","風把帽子吹走了→風被帽子吹走了","我把門關上了→我被門關上了","貓把魚吃了→貓被魚吃了"]];const PX={"也":[["小美喜歡畫圖，小安的興趣和她一樣。該怎麼說？","小美喜歡畫圖，小安也喜歡畫圖。","小美喜歡畫圖，也小安喜歡畫圖。","小美也喜歡畫圖，小安喜歡唱歌。","小美喜歡畫圖，小安喜歡也畫圖。"],["哪一句的「也」用得最合理？","哥哥感冒了，弟弟也感冒了。","太陽出來了，月亮也下雨了。","我吃飽了，肚子也很餓。","他沒有來，我也來了。"],["「爸爸在掃地，媽媽也在掃地。」從這句話可以知道什麼？","兩個人都在掃地","只有爸爸掃地","媽媽在休息","爸爸掃完換媽媽"],["老師說：「你的字很漂亮，畫的圖□很好看。」□要填什麼？","也","卻","比","把"]],"相反詞":[["「冬天很冷，夏天很□。」□填哪一個，才能和前面相反？","熱","涼","冰","長"],["弟弟原本在哭，看到禮物就笑了。「哭」和「笑」是什麼關係？","意思相反","意思相同","讀音相同","部首相同"],["下面哪一組詞的關係和「大、小」一樣？","前、後","看、瞧","高興、快樂","書本、書籍"],["「把窗戶打開」的相反做法是什麼？","把窗戶關上","把窗戶擦乾淨","把窗戶打破","站在窗戶前"]],"誰的":[["桌上有一頂帽子，上面繡著「小安」。哪一句說得對？","這是小安的帽子。","這是帽子的小安。","小安是帽子的。","這的小安是帽子。"],["「這是誰的水壺？」哪一個回答最完整？","那是我妹妹的水壺。","水壺裡有水。","我喜歡喝水。","水壺很重。"],["媽媽買了一雙鞋給哥哥，現在這雙鞋是誰的？","哥哥的","媽媽的","鞋店的","弟弟的"],["哪一句的「的」表示東西是某人所有？","那是老師的眼鏡。","天空藍藍的。","他慢慢的走。","花開得很美的樣子。"]],"很多":[["秋天到了，地上的落葉很多。哪一句最能寫出這個樣子？","地上有一片又一片的落葉。","地上有一本又一本的落葉。","地上只有一片落葉。","地上有一輛又一輛的落葉。"],["停車場停滿了車，可以怎麼說？","一輛又一輛的車子","一朵又一朵的車子","一本又一本的車子","一件又一件的車子"],["「天上飄著一朵又一朵的白雲。」表示白雲怎麼樣？","有很多朵","只有一朵","兩朵一樣大","一下就不見"],["哪一句的量詞用得正確？","書架上有一本又一本的故事書。","樹上有一張又一張的小鳥。","池裡有一件又一件的青蛙。","路邊有一雙又一雙的大樹。"]],"和":[["早上姐姐去市場，我也跟著去。哪一句說得最好？","我和姐姐一起去市場。","我去和姐姐市場一起。","和我姐姐一起去市場嗎。","我姐姐和去一起市場。"],["哪一句的「和」是把兩個人連在一起？","爸爸和叔叔在聊天。","今天的風很暖和。","老師說話很和氣。","兩隊打成和局。"],["「我和弟弟分一個蘋果。」幾個人吃到蘋果？","兩個人","一個人","三個人","沒有人"],["「媽媽喜歡唱歌□跳舞。」□填哪一個最通順？","和","把","被","比"]],"一起":[["哪一個「一起」的意思和其他三個不一樣？","路口發生一起車禍。","我們一起做早操。","全家一起吃晚餐。","同學一起打掃。"],["下雨了，小安的傘很大，他請沒帶傘的小美共撐。可以怎麼說？","小安和小美一起撐傘回家。","小安一起把小美撐傘。","小美的傘一起很大。","小安和小美各自撐傘回家。"],["「一起完成」最接近哪一個做法？","大家分工合作做好","一個人做完全部","等別人做好再看","各做各的不說話"],["哪一句用「一起」用得通順？","我們一起把桌子抬出去。","我一起一個人睡覺。","太陽一起很大。","他一起很高。"]],"比":[["小美身高120公分，小安115公分。哪一句正確？","小美比小安高。","小安比小美高。","小美和小安一樣高。","小美比小安矮。"],["「今天比昨天熱。」可以知道什麼？","昨天比較涼","今天比較涼","兩天一樣熱","昨天下大雨"],["紅繩比藍繩長，藍繩比黃繩長。哪一條最長？","紅繩","藍繩","黃繩","一樣長"],["哪一句的「比」是「比較」的意思？","哥哥比我快到家。","我們來一場比賽。","他做了一個手勢比喻。","你看這裡的比目魚。"]],"又……又……":[["這顆西瓜很大，吃起來也很甜。合成一句是什麼？","這顆西瓜又大又甜。","這顆西瓜大又甜又。","又這顆西瓜大又甜。","這顆西瓜又大不甜。"],["哪一句的兩個特點可以用「又……又……」放在一起？","教室又乾淨又整齊。","天氣又冷又熱。","他又站著又坐著。","燈又亮又暗。"],["「妹妹又唱又跳。」這句話表示妹妹怎麼樣？","唱歌跳舞，很開心","只在唱歌","唱完就睡著","不想跳舞"],["「冰棒又冰又□。」□填哪一個最合理？","甜","燙","吵","遠"]],"把和被":[["弟弟喝完牛奶了。改成「被」的句子是哪一句？","牛奶被弟弟喝完了。","弟弟被牛奶喝完了。","牛奶把弟弟喝完了。","弟弟喝被牛奶完了。"],["「大風把樹葉吹走了。」哪一句意思相同？","樹葉被大風吹走了。","大風被樹葉吹走了。","樹葉把大風吹走了。","大風吹不走樹葉。"],["「花瓶被小貓撞倒了。」是誰撞倒誰？","小貓撞倒花瓶","花瓶撞倒小貓","小貓扶起花瓶","花瓶自己倒下"],["哪一句用「把」用得正確？","請把玩具收好。","我把很開心。","天空把藍藍的。","他把跑步了。"]],"疊字詞":[["哪一個詞最適合形容十五晚上的月亮？","圓圓的","細細的","尖尖的","扁扁的"],["「小河□□的流過村子。」□□填哪一個最能寫出形狀？","彎彎曲曲","方方正正","高高大大","胖胖圓圓"],["哪一句的疊字詞用得不合理？","石頭軟軟的。","棉花白白的。","兔子耳朵長長的。","冰塊涼涼的。"],["「妹妹輕輕的關上門。」「輕輕」是什麼意思？","動作小，不出聲音","門很重很大","用力甩上","門沒有關上"]]};
+const bareOpt=o=>o.every(v=>v.length==1)?o.map(bareX):o;
+const items=(t,a)=>a.map(([q,...o])=>({t,q,o:bareOpt(o)}));
+for(const p of PAT){const k=p[0]=="又一"?"很多":p[0];if(PX[k])p[3]=()=>items("句型："+p[0],PX[k])}
+gWord=()=>{const wr=SEN.map(([h,t])=>({t:"讀句子寫國字",q:hole(t.replaceAll("▢",h),h).replaceAll("▢",`▢（${D[h]}）`),w:h}));
+return mix([...take("lz",items("字音字形",LZ),2),...take("sz",items("字音字形",SZ),2),...take("wr",wr,1)])};
+gUse=()=>mix([...take("lw",items("語詞理解",LW),2),...take("sw",items("語詞理解",SW),3)]);
+gSent=()=>{const q=typeof PQ=="function"?take("pq",PQ(),1):take("say",SAY.map(([q,re,e])=>({t:"說話表達",q,re,e})),1);return mix([...take("ls",items("句子理解",LS),2),...take("ss",items("句子理解",SS),2),...q])};
 draw();
 document.fonts&&document.fonts.ready.then(draw);
 </script></body></html>
