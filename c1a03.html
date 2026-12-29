@@ -267,7 +267,7 @@ level&&an&&level(v);h.shift();h.push(6+v*70);g.clearRect(0,0,360,80);g.fillStyle
 if(++n%12==0){const t=box.querySelector(".sec");if(t)t.textContent=n/12|0}if(n%24==0)navigator.vibrate?.(90)},1000/12);
 navigator.vibrate?.(300);return()=>{clearInterval(iv);navigator.vibrate?.(0);cv.classList.remove("live")}}
 function grade(got,heard,err){if(!got){info.innerHTML=R(heard?"聲音有錄到，但電腦沒有辨識出文字，所以沒辦法評分。可以按播放聽聽看":"沒有聽到聲音，請靠近麥克風再試一次")+(err?`<br><small>（${err}）</small>`:"")+(location.protocol=="file:"?"<br><small>"+R("直接打開下載的檔案，每次都會再問麥克風，請從網站網址打開")+"</small>":"");return}
-tries++;const t=got.replace(/[\s，。！？、：「」,.!?]/g,"");let ok,score,detail="";
+tries++;const t=norm(got).replace(/[\s，。！？、：「」,.!?]/g,"");let ok,score,detail="";
 if(x.read){let goal=x.read,more=false;const count=v=>v.replace(/\[[^\]]+\]|[^\u3400-\u9fff]/g,"").length,full=TEXT.join("");
 if(goal!=full&&t.length>count(goal)*1.4){goal=full;more=true}
 const src=[...goal.replace(/\[[^\]]+\]/g,"")],idx=src.map((c,i)=>/[\u3400-\u9fff]/.test(c)?i:-1).filter(i=>i>=0),a=idx.map(i=>src[i]),c=[...t];
@@ -356,7 +356,7 @@ return Array.from({length:10},()=>{const l=mix(pool).slice(0,3),ans=l.map(v=>v[0
 const SEG=window.Intl&&Intl.Segmenter?new Intl.Segmenter("zh-Hant",{granularity:"word"}):null;
 const CJK=/[\u3400-\u9fff]/;
 // 語詞對應的讀音（台灣讀音）：語詞＝各字讀音，空白代表照原規則
-const WORDS={"漂來漂去":["ㄆㄧㄠ","","ㄆㄧㄠ",""],"認識":["","˙ㄕ"],"沒關係":["","","˙ㄒㄧ"],"很重":["","ㄓㄨㄥˋ"],"麼重":["","ㄓㄨㄥˋ"],"暖和":["","˙ㄏㄨㄛ"],"和氣":["ㄏㄜˊ","˙ㄑㄧ"],"和局":["ㄏㄜˊ"],"大又重":["","","ㄓㄨㄥˋ"],"重量":["ㄓㄨㄥˋ"],"兩種":["","ㄓㄨㄥˇ"],"答應":["ㄉㄚ","ㄧㄥˋ"],"考卷":["","ㄐㄩㄢˋ"],"謝謝":["","˙ㄒㄧㄝ"],"看看":["","˙ㄎㄢ"],"想想":["","˙ㄒㄧㄤ"],"聽聽":["","˙ㄊㄧㄥ"],"試試":["","˙ㄕ"],"地方":["","˙ㄈㄤ"],"告訴":["","˙ㄙㄨ"],"清楚":["","˙ㄔㄨ"],"喜歡":["",""],"一年級":["ㄧ"],"好奇":["ㄏㄠˋ"],"長大":["ㄓㄤˇ"],"長得":["ㄓㄤˇ","˙ㄉㄜ"],"得到":["ㄉㄜˊ"],"種花":["ㄓㄨㄥˋ"],"睡覺":["","ㄐㄧㄠˋ"],"覺得":["ㄐㄩㄝˊ","˙ㄉㄜ"],"音樂":["","ㄩㄝˋ"],"重新":["ㄔㄨㄥˊ"],"好吃":["ㄏㄠˇ"],"沿著":["","˙ㄓㄜ"],"假日":["ㄐㄧㄚˋ"],"數一數":["ㄕㄨˇ","","ㄕㄨˇ"],"數東西":["ㄕㄨˇ"],"數小動物":["ㄕㄨˇ"],"教大家":["ㄐㄧㄠ"],"空地":["ㄎㄨㄥˋ"]};
+const WORDS={"一會兒":["ㄧ","ㄏㄨㄟˇ","ㄦ"],"漂來漂去":["ㄆㄧㄠ","","ㄆㄧㄠ",""],"認識":["","˙ㄕ"],"沒關係":["","","˙ㄒㄧ"],"很重":["","ㄓㄨㄥˋ"],"麼重":["","ㄓㄨㄥˋ"],"暖和":["","˙ㄏㄨㄛ"],"和氣":["ㄏㄜˊ","˙ㄑㄧ"],"和局":["ㄏㄜˊ"],"大又重":["","","ㄓㄨㄥˋ"],"重量":["ㄓㄨㄥˋ"],"兩種":["","ㄓㄨㄥˇ"],"答應":["ㄉㄚ","ㄧㄥˋ"],"考卷":["","ㄐㄩㄢˋ"],"謝謝":["","˙ㄒㄧㄝ"],"看看":["","˙ㄎㄢ"],"想想":["","˙ㄒㄧㄤ"],"聽聽":["","˙ㄊㄧㄥ"],"試試":["","˙ㄕ"],"地方":["","˙ㄈㄤ"],"告訴":["","˙ㄙㄨ"],"清楚":["","˙ㄔㄨ"],"喜歡":["",""],"一年級":["ㄧ"],"好奇":["ㄏㄠˋ"],"長大":["ㄓㄤˇ"],"長得":["ㄓㄤˇ","˙ㄉㄜ"],"得到":["ㄉㄜˊ"],"種花":["ㄓㄨㄥˋ"],"睡覺":["","ㄐㄧㄠˋ"],"覺得":["ㄐㄩㄝˊ","˙ㄉㄜ"],"音樂":["","ㄩㄝˋ"],"重新":["ㄔㄨㄥˊ"],"好吃":["ㄏㄠˇ"],"沿著":["","˙ㄓㄜ"],"假日":["ㄐㄧㄚˋ"],"數一數":["ㄕㄨˇ","","ㄕㄨˇ"],"數東西":["ㄕㄨˇ"],"數小動物":["ㄕㄨˇ"],"教大家":["ㄐㄧㄠ"],"空地":["ㄎㄨㄥˋ"]};
 function units(s){const u=[];String(s).replace(/([\s\S])(\[[^\]]*\])?/gu,(m,c,z)=>{u.push({c,z:z?z.slice(1,-1):null});return""});
 const plain=u.map(v=>v.c).join("");
 for(const[w,zs] of Object.entries(WORDS))for(let i=plain.indexOf(w);i>=0;i=plain.indexOf(w,i+1))zs.forEach((z,k)=>{if(z&&!u[i+k].z)u[i+k].z=z});
@@ -437,6 +437,9 @@ return mix([...take("za",items("標音符號",z),3),...take("zb",pk,1),...take("
 const gZi=()=>mix([...take("zf",items("字詞",[...SZ,...LZ].filter(r=>!isZy(r))),2),...take("lw",items("字詞",LW),2),...take("sw",items("字詞",SW),1)]);
 const gPass=()=>{const p=take("np",NP,1)[0],by=k=>mix(p.filter(x=>x.k==k))[0],[text,qs]=take("app",APP,1)[0];
 return[by("t"),by("i"),by("d")].map(x=>({...x,t:"篇章"})).concat(mix(qs).slice(0,2).map(([q,...o])=>({t:"篇章",q,o,p:text,ev:[[],""]})))};
+
+// 同一個詞的不同寫法視為相同
+const norm=t=>t.replace(/鞦/g,"秋").replace(/韆/g,"千").replace(/臺/g,"台").replace(/裏/g,"裡");
 draw();
 document.fonts&&document.fonts.ready.then(draw);
 </script></body></html>
