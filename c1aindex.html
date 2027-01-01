@@ -1,63 +1,688 @@
 <!doctype html>
-<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>一上國語學習樂園</title>
-<meta name="claude:search" content="國小一年級上學期國語注音學習網頁的課別選單，手繪風景畫面，第一到第六課都能進入。">
 <link href="https://fonts.googleapis.com/css2?family=Huninn&display=swap" rel="stylesheet">
-<style>*{box-sizing:border-box}html,body{margin:0}
-body{font-family:Huninn,"Noto Sans TC",system-ui,sans-serif;color:#3b3226}
-.bg{position:fixed;inset:0;z-index:-1}.bg svg{width:100%;height:100%;display:block}
-.nw{white-space:nowrap}
-.c{display:inline-flex;align-items:center;white-space:nowrap}
-.z{display:inline-flex;flex-direction:column;align-items:center;font-size:.34em;line-height:1;width:1em;margin:0 .55em 0 .04em}
-.z b{font-weight:400;display:block;height:1em;position:relative}.z .d{height:.35em;line-height:.35em}
-.z i{font-style:normal;font-weight:700;position:absolute;left:.74em;top:-.15em;font-size:1.35em;line-height:1}
-button,a.btn{font:inherit;color:#3b3226;background:#fffaf0;border:2px solid #8a6a45;border-radius:18px;padding:.15em .6em;cursor:pointer;box-shadow:0 4px 0 #b99a6e;text-decoration:none;display:inline-block;text-align:center}
-button:focus-visible,a:focus-visible{outline:3px solid #2f6f9f}
-.paper{background:rgba(255,251,240,.95);border:3px solid #8a6a45;border-radius:28px;box-shadow:0 10px 26px rgba(60,45,20,.28)}
+<style>
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; width: 100%; height: 100%; overflow: hidden; }
+  body {
+    font-family: "Huninn", "Noto Sans TC", system-ui, sans-serif;
+    color: #2f261b;
+    background: #8cc6ee;
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
+  }
 
-body{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3vmin;padding:12px;font-size:clamp(17px,2.6vmin + 8px,40px)}
-h1{margin:0;font-size:1.7em;white-space:nowrap;padding:.1em .4em;text-align:center}
-nav{display:grid;grid-template-columns:repeat(2,1fr);gap:clamp(10px,2.4vmin,26px);width:min(1150px,100%)}
-@media(orientation:landscape){nav{grid-template-columns:repeat(3,1fr)}}
-nav a.btn{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:clamp(90px,19vmin,190px);padding:.4em;border-radius:40% 40% 24px 24px/28% 28% 24px 24px;background:rgba(255,250,235,.93)}
-nav em{font-style:normal;font-size:1.9em;line-height:1.2}nav small{font-size:.7em;color:#7a684c}
-nav a.btn:hover{transform:translateY(-5px)}nav a.btn.on{background:#ffe79a;border-width:4px}
-</style></head><body>
-<h1 class="paper" id="t"></h1><nav id="g"></nav>
-<script>const D={"一":"ㄧ","三":"ㄙㄢ","上":"ㄕㄤˋ","下":"ㄒㄧㄚˋ","不":"ㄅㄨˋ","並":"ㄅㄧㄥˋ","中":"ㄓㄨㄥ","主":"ㄓㄨˇ","之":"ㄓ","也":"ㄧㄝˇ","乾":"ㄍㄢ","了":"˙ㄌㄜ","事":"ㄕˋ","二":"ㄦˋ","互":"ㄏㄨˋ","五":"ㄨˇ","亮":"ㄌㄧㄤˋ","人":"ㄖㄣˊ","什":"ㄕㄣˊ","仔":"ㄗˇ","他":"ㄊㄚ","以":"ㄧˇ","件":"ㄐㄧㄢˋ","休":"ㄒㄧㄡ","估":"ㄍㄨ","位":"ㄨㄟˋ","住":"ㄓㄨˋ","你":"ㄋㄧˇ","併":"ㄅㄧㄥˋ","來":"ㄌㄞˊ","例":"ㄌㄧˋ","依":"ㄧ","個":"ㄍㄜˋ","們":"˙ㄇㄣ","倒":"ㄉㄠˇ","做":"ㄗㄨㄛˋ","停":"ㄊㄧㄥˊ","備":"ㄅㄟˋ","像":"ㄒㄧㄤˋ","先":"ㄒㄧㄢ","克":"ㄎㄜˋ","入":"ㄖㄨˋ","內":"ㄋㄟˋ","兩":"ㄌㄧㄤˇ","公":"ㄍㄨㄥ","六":"ㄌㄧㄡˋ","共":"ㄍㄨㄥˋ","再":"ㄗㄞˋ","冒":"ㄇㄠˋ","出":"ㄔㄨ","分":"ㄈㄣ","切":"ㄑㄧㄝˋ","列":"ㄌㄧㄝˋ","判":"ㄆㄢˋ","別":"ㄅㄧㄝˊ","到":"ㄉㄠˋ","刷":"ㄕㄨㄚ","前":"ㄑㄧㄢˊ","剛":"ㄍㄤ","創":"ㄔㄨㄤˋ","加":"ㄐㄧㄚ","助":"ㄓㄨˋ","動":"ㄉㄨㄥˋ","化":"ㄏㄨㄚˋ","千":"ㄑㄧㄢ","卡":"ㄎㄚˇ","原":"ㄩㄢˊ","去":"ㄑㄩˋ","又":"ㄧㄡˋ","友":"ㄧㄡˇ","取":"ㄑㄩˇ","口":"ㄎㄡˇ","句":"ㄐㄩˋ","只":"ㄓˇ","叫":"ㄐㄧㄠˋ","可":"ㄎㄜˇ","右":"ㄧㄡˋ","吃":"ㄔ","合":"ㄏㄜˊ","同":"ㄊㄨㄥˊ","名":"ㄇㄧㄥˊ","向":"ㄒㄧㄤˋ","吧":"˙ㄅㄚ","含":"ㄏㄢˊ","吵":"ㄔㄠˇ","吹":"ㄔㄨㄟ","和":"ㄏㄢˋ","哇":"ㄨㄚ","哥":"ㄍㄜ","哪":"ㄋㄚˇ","唱":"ㄔㄤˋ","唸":"ㄋㄧㄢˋ","問":"ㄨㄣˋ","喔":"ㄛ","喜":"ㄒㄧˇ","喝":"ㄏㄜ","單":"ㄉㄢ","嘆":"ㄊㄢˋ","嘴":"ㄗㄨㄟˇ","四":"ㄙˋ","回":"ㄏㄨㄟˊ","因":"ㄧㄣ","困":"ㄎㄨㄣˋ","國":"ㄍㄨㄛˊ","園":"ㄩㄢˊ","圖":"ㄊㄨˊ","土":"ㄊㄨˇ","在":"ㄗㄞˋ","地":"ㄉㄧˋ","坐":"ㄗㄨㄛˋ","型":"ㄒㄧㄥˊ","基":"ㄐㄧ","填":"ㄊㄧㄢˊ","境":"ㄐㄧㄥˋ","多":"ㄉㄨㄛ","大":"ㄉㄚˋ","天":"ㄊㄧㄢ","太":"ㄊㄞˋ","奶":"ㄋㄞˇ","她":"ㄊㄚ","好":"ㄏㄠˇ","妹":"ㄇㄟˋ","始":"ㄕˇ","姐":"ㄐㄧㄝˇ","媽":"ㄇㄚ","子":"˙ㄗ","字":"ㄗˋ","學":"ㄒㄩㄝˊ","它":"ㄊㄚ","安":"ㄢ","完":"ㄨㄢˊ","定":"ㄉㄧㄥˋ","家":"ㄐㄧㄚ","容":"ㄖㄨㄥˊ","寫":"ㄒㄧㄝˇ","對":"ㄉㄨㄟˋ","小":"ㄒㄧㄠˇ","少":"ㄕㄠˇ","就":"ㄐㄧㄡˋ","層":"ㄘㄥˊ","山":"ㄕㄢ","左":"ㄗㄨㄛˇ","己":"ㄐㄧˇ","巴":"ㄅㄚ","師":"ㄕ","帶":"ㄉㄞˋ","常":"ㄔㄤˊ","帽":"ㄇㄠˋ","幫":"ㄅㄤ","年":"ㄋㄧㄢˊ","幾":"ㄐㄧˇ","床":"ㄔㄨㄤˊ","序":"ㄒㄩˋ","座":"ㄗㄨㄛˋ","式":"ㄕˋ","引":"ㄧㄣˇ","弟":"ㄉㄧˋ","彎":"ㄨㄢ","彳":"ㄔˋ","很":"ㄏㄣˇ","後":"ㄏㄡˋ","得":"˙ㄉㄜ","從":"ㄘㄨㄥˊ","忘":"ㄨㄤˋ","忙":"ㄇㄤˊ","快":"ㄎㄨㄞˋ","怎":"ㄗㄣˇ","怕":"ㄆㄚˋ","思":"ㄙ","恆":"ㄏㄥˊ","息":"ㄒㄧˊ","情":"ㄑㄧㄥˊ","想":"ㄒㄧㄤˇ","愈":"ㄩˋ","意":"ㄧˋ","愛":"ㄞˋ","慢":"ㄇㄢˋ","懂":"ㄉㄨㄥˇ","成":"ㄔㄥˊ","我":"ㄨㄛˇ","或":"ㄏㄨㄛˋ","戰":"ㄓㄢˋ","所":"ㄙㄨㄛˇ","手":"ㄕㄡˇ","才":"ㄘㄞˊ","打":"ㄉㄚˇ","扶":"ㄈㄨˊ","找":"ㄓㄠˇ","把":"ㄅㄚˇ","抓":"ㄓㄨㄚ","折":"ㄓㄜˊ","拍":"ㄆㄞ","指":"ㄓˇ","按":"ㄢˋ","挑":"ㄊㄧㄠˇ","捺":"ㄋㄚˋ","掃":"ㄙㄠˇ","排":"ㄆㄞˊ","接":"ㄐㄧㄝ","推":"ㄊㄨㄟ","提":"ㄊㄧˊ","換":"ㄏㄨㄢˋ","摺":"ㄓㄜˊ","撇":"ㄆㄧㄝˇ","撿":"ㄐㄧㄢˇ","擇":"ㄗㄜˊ","據":"ㄐㄩˋ","改":"ㄍㄞˇ","放":"ㄈㄤˋ","故":"ㄍㄨˋ","散":"ㄙㄢˋ","整":"ㄓㄥˇ","數":"ㄕㄨˋ","文":"ㄨㄣˊ","新":"ㄒㄧㄣ","斷":"ㄉㄨㄢˋ","方":"ㄈㄤ","旁":"ㄆㄤˊ","旗":"ㄑㄧˊ","旨":"ㄓˇ","早":"ㄗㄠˇ","明":"ㄇㄧㄥˊ","星":"ㄒㄧㄥ","是":"ㄕˋ","時":"ㄕˊ","景":"ㄐㄧㄥˇ","曲":"ㄑㄩ","更":"ㄍㄥˋ","書":"ㄕㄨ","最":"ㄗㄨㄟˋ","會":"ㄏㄨㄟˋ","月":"ㄩㄝˋ","有":"ㄧㄡˇ","朋":"ㄆㄥˊ","服":"ㄈㄨˊ","期":"ㄑㄧˊ","木":"ㄇㄨˋ","本":"ㄅㄣˇ","朵":"ㄉㄨㄛˇ","東":"ㄉㄨㄥ","板":"ㄅㄢˇ","果":"ㄍㄨㄛˇ","某":"ㄇㄡˇ","校":"ㄒㄧㄠˋ","格":"ㄍㄜˊ","案":"ㄢˋ","桌":"ㄓㄨㄛ","棒":"ㄅㄤˋ","植":"ㄓˊ","楚":"ㄔㄨˇ","樂":"ㄌㄜˋ","標":"ㄅㄧㄠ","樣":"ㄧㄤˋ","樹":"ㄕㄨˋ","橫":"ㄏㄥˊ","次":"ㄘˋ","歌":"ㄍㄜ","歡":"ㄏㄨㄢ","止":"ㄓˇ","正":"ㄓㄥˋ","步":"ㄅㄨˋ","段":"ㄉㄨㄢˋ","殼":"ㄎㄜˊ","每":"ㄇㄟˇ","比":"ㄅㄧˇ","水":"ㄕㄨㄟˇ","汁":"ㄓ","沒":"ㄇㄟˊ","河":"ㄏㄜˊ","法":"ㄈㄚˇ","注":"ㄓㄨˋ","洗":"ㄒㄧˇ","淡":"ㄉㄢˋ","淨":"ㄐㄧㄥˋ","清":"ㄑㄧㄥ","準":"ㄓㄨㄣˇ","滿":"ㄇㄢˇ","漂":"ㄆㄧㄠˋ","為":"ㄨㄟˋ","照":"ㄓㄠˋ","爬":"ㄆㄚˊ","爸":"ㄅㄚˋ","片":"ㄆㄧㄢˋ","版":"ㄅㄢˇ","牙":"ㄧㄚˊ","牛":"ㄋㄧㄡˊ","牠":"ㄊㄚ","物":"ㄨˋ","玩":"ㄨㄢˊ","現":"ㄒㄧㄢˋ","理":"ㄌㄧˇ","瓢":"ㄆㄧㄠˊ","瓣":"ㄅㄢˋ","甜":"ㄊㄧㄢˊ","生":"ㄕㄥ","用":"ㄩㄥˋ","由":"ㄧㄡˊ","畫":"ㄏㄨㄚˋ","異":"ㄧˋ","當":"ㄉㄤ","疊":"ㄉㄧㄝˊ","發":"ㄈㄚ","白":"ㄅㄞˊ","的":"˙ㄉㄜ","目":"ㄇㄨˋ","直":"ㄓˊ","相":"ㄒㄧㄤ","看":"ㄎㄢˋ","短":"ㄉㄨㄢˇ","石":"ㄕˊ","破":"ㄆㄛˋ","碗":"ㄨㄢˇ","確":"ㄑㄩㄝˋ","示":"ㄕˋ","秋":"ㄑㄧㄡ","稱":"ㄔㄥ","窕":"ㄊㄧㄠˇ","章":"ㄓㄤ","端":"ㄉㄨㄢ","笑":"ㄒㄧㄠˋ","符":"ㄈㄨˊ","第":"ㄉㄧˋ","筆":"ㄅㄧˇ","答":"ㄉㄚˊ","篇":"ㄆㄧㄢ","糸":"ㄇㄧˋ","紅":"ㄏㄨㄥˊ","級":"ㄐㄧˊ","細":"ㄒㄧˋ","給":"ㄍㄟˇ","網":"ㄨㄤˇ","練":"ㄌㄧㄢˋ","繪":"ㄏㄨㄟˋ","缺":"ㄑㄩㄝ","置":"ㄓˋ","習":"ㄒㄧˊ","老":"ㄌㄠˇ","聞":"ㄨㄣˊ","聲":"ㄕㄥ","聽":"ㄊㄧㄥ","能":"ㄋㄥˊ","腳":"ㄐㄧㄠˇ","臉":"ㄌㄧㄢˇ","自":"ㄗˋ","與":"ㄩˇ","興":"ㄒㄧㄥˋ","舌":"ㄕㄜˊ","舒":"ㄕㄨ","船":"ㄔㄨㄢˊ","色":"ㄙㄜˋ","艸":"ㄘㄠˇ","花":"ㄏㄨㄚ","草":"ㄘㄠˇ","落":"ㄌㄨㄛˋ","葉":"ㄧㄝˋ","著":"˙ㄓㄜ","蘋":"ㄆㄧㄥˊ","處":"ㄔㄨˋ","號":"ㄏㄠˋ","蛇":"ㄕㄜˊ","蝸":"ㄍㄨㄚ","螞":"ㄇㄚˇ","蟲":"ㄔㄨㄥˊ","蟻":"ㄧˇ","衣":"ㄧ","表":"ㄅㄧㄠˇ","被":"ㄅㄟˋ","裡":"ㄌㄧˇ","西":"ㄒㄧ","要":"ㄧㄠˋ","見":"ㄐㄧㄢˋ","解":"ㄐㄧㄝˇ","言":"ㄧㄢˊ","訊":"ㄒㄩㄣˋ","訝":"ㄧㄚˋ","評":"ㄆㄧㄥˊ","詞":"ㄘˊ","試":"ㄕˋ","詮":"ㄑㄩㄢˊ","話":"ㄏㄨㄚˋ","認":"ㄖㄣˋ","語":"ㄩˇ","說":"ㄕㄨㄛ","誰":"ㄕㄟˊ","課":"ㄎㄜˋ","調":"ㄉㄧㄠˋ","請":"ㄑㄧㄥˇ","論":"ㄌㄨㄣˋ","謂":"ㄨㄟˋ","講":"ㄐㄧㄤˇ","識":"ㄕˋ","讀":"ㄉㄨˊ","變":"ㄅㄧㄢˋ","讓":"ㄖㄤˋ","豎":"ㄕㄨˋ","貓":"ㄇㄠ","走":"ㄗㄡˇ","起":"ㄑㄧˇ","足":"ㄗㄨˊ","跌":"ㄉㄧㄝˊ","跑":"ㄆㄠˇ","路":"ㄌㄨˋ","蹲":"ㄉㄨㄣ","車":"ㄔㄜ","較":"ㄐㄧㄠˋ","輕":"ㄑㄧㄥ","輛":"ㄌㄧㄤˋ","近":"ㄐㄧㄣˋ","逗":"ㄉㄡˋ","這":"ㄓㄜˋ","通":"ㄊㄨㄥ","造":"ㄗㄠˋ","進":"ㄐㄧㄣˋ","過":"ㄍㄨㄛˋ","遠":"ㄩㄢˇ","適":"ㄕˋ","選":"ㄒㄩㄢˇ","還":"ㄏㄞˊ","邊":"ㄅㄧㄢ","邑":"ㄧˋ","那":"ㄋㄚˋ","部":"ㄅㄨˋ","都":"ㄉㄡ","配":"ㄆㄟˋ","釋":"ㄕˋ","重":"ㄔㄨㄥˊ","量":"ㄌㄧㄤˊ","鈕":"ㄋㄧㄡˇ","鉤":"ㄍㄡ","錄":"ㄌㄨˋ","錯":"ㄘㄨㄛˋ","長":"ㄔㄤˊ","門":"ㄇㄣˊ","開":"ㄎㄞ","間":"ㄐㄧㄢ","閱":"ㄩㄝˋ","關":"ㄍㄨㄢ","陽":"ㄧㄤˊ","隻":"ㄓ","難":"ㄋㄢˊ","雨":"ㄩˇ","雪":"ㄒㄩㄝˇ","雲":"ㄩㄣˊ","需":"ㄒㄩ","靠":"ㄎㄠˋ","面":"ㄇㄧㄢˋ","音":"ㄧㄣ","頁":"ㄧㄝˋ","順":"ㄕㄨㄣˋ","頓":"ㄉㄨㄣˋ","頭":"ㄊㄡˊ","題":"ㄊㄧˊ","顏":"ㄧㄢˊ","風":"ㄈㄥ","飛":"ㄈㄟ","餐":"ㄘㄢ","首":"ㄕㄡˇ","香":"ㄒㄧㄤ","馬":"ㄇㄚˇ","驚":"ㄐㄧㄥ","骨":"ㄍㄨ","高":"ㄍㄠ","麥":"ㄇㄞˋ","麼":"˙ㄇㄜ","黃":"ㄏㄨㄤˊ","黑":"ㄏㄟ","點":"ㄉㄧㄢˇ","鼻":"ㄅㄧˊ"};
-const TN=h=>(D[h]||"").match(/[ˊˇˋ˙]/)?.[0]||"";
-function zy(z){const t=(z.match(/[ˊˇˋ]/)||[""])[0],a=[...z.replace(/[˙ˊˇˋ]/g,"")];return `<span class="z">${z[0]=="˙"?'<b class="d">˙</b>':""}${a.map((s,i)=>`<b>${s=="ㄧ"?"一":s}${i==a.length-1&&t?`<i>${t}</i>`:""}</b>`).join("")}</span>`}
-// 注音：含「一、不」變調與疊字稱謂輕聲；字後 [ ] 可指定讀音
-// 同字異音依詞語判斷
-function read(h,p,n){let z=D[h];const t=TN(n);
-if(h=="一"&&n&&D[n]&&p!="第"&&!"上二、".includes(n))z=(t=="ˋ"||n=="個")?"ㄧˊ":"ㄧˋ";
-if(h=="不"&&t=="ˋ")z="ㄅㄨˊ";
-if(h=="個")z=(n=="子"||n=="別"||(n=="人"&&!/[一兩幾哪這那每\d]/.test(p||"")))||!p?"ㄍㄜˋ":"˙ㄍㄜ";
-if(h=="法"&&n=="子")z="ㄈㄚˊ";
-if(h=="西"&&p=="東")z="˙ㄒㄧ";
-if(h=="量"&&(p=="數"||n=="詞"))z="ㄌㄧㄤˋ";
-if(h=="服"&&(p=="衣"||p=="舒"))z="˙ㄈㄨ";
-if(h=="思"&&p=="意")z="˙ㄙ";if(h=="息"&&p=="休")z="˙ㄒㄧ";if(h=="情"&&p=="事")z="˙ㄑㄧㄥ";
-if(h=="頭"&&"骨石舌".includes(p||" "))z="˙ㄊㄡ";
-if("爸媽哥姐弟妹星".includes(h)&&p==h)z="˙"+z.replace(/[ˊˇˋ]/,"");return z}
-function R(s){return s.replace(/([「（]*)([\u3400-\u9fff])(?:\[([^\]]+)\])?([，。！？：、」）]*)/g,(m,a,h,z,b,i)=>{const k=i+a.length;if(z=="-")return `<span class="nw">${a}${h}${b}</span>`;z=z||read(h,s[k-1],s[k+1]);
-const c=z?`<span class="c">${h}${zy(z)}</span>`:h;return a||b?`<span class="nw">${a}${c}${b}</span>`:c})}
-const plain=s=>s.replace(/\[[^\]]+\]/g,"");
-function say(t){if(!window.speechSynthesis)return;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(plain(t));u.lang="zh-TW";u.rate=.75;speechSynthesis.speak(u)}
-function el(t,c,h){const e=document.createElement(t);if(c)e.className=c;if(h!=null)e.innerHTML=h;return e}
-const mix=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
-// 原創手繪風風景
-function scene(){const c=(x,y,r,f)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${f}"/>`;
-let s=`<svg viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5fa8dc"/><stop offset=".65" stop-color="#cdeaf2"/><stop offset="1" stop-color="#fdf3d0"/></linearGradient></defs><rect width="1600" height="1000" fill="url(#sky)"/>`;
-for(const[x,y,k]of[[230,330,1.3],[1330,250,1.5],[800,420,.8]])s+=`<g transform="translate(${x} ${y}) scale(${k})" opacity=".96">${c(-90,20,60,"#e3eef6")}${c(90,25,55,"#e3eef6")}${c(-45,-20,75,"#fff")}${c(35,-55,90,"#fff")}${c(95,0,60,"#fff")}${c(0,20,70,"#fff")}</g>`;
-s+=`<path d="M0 640Q300 500 640 620T1200 560T1600 590V1000H0Z" fill="#9cc7a0"/><path d="M0 730Q330 610 760 730T1600 660V1000H0Z" fill="#7fb567"/><path d="M0 850Q420 740 900 850T1600 800V1000H0Z" fill="#5f9c4c"/>
-<path d="M660 1000C720 900 960 880 860 800S740 720 880 680L905 684C820 725 900 750 980 800S940 920 980 1000Z" fill="#f0dcae"/>
-<g transform="translate(1240 610)"><path d="M0 40h150v100H0z" fill="#fbf0d8"/><path d="M-20 50L75-30l95 80z" fill="#c8583f"/><path d="M60 80h34v60H60z" fill="#8a5a3b"/><path d="M15 65h28v28H15zM110 65h28v28h-28z" fill="#86bfd6"/></g>
-<path d="M190 800q20-130-5-220h50q-15 110 15 220z" fill="#7b5638"/>${c(130,540,100,"#3f7d4a")}${c(290,545,95,"#3f7d4a")}${c(210,470,125,"#4f9356")}${c(160,500,65,"#6aab63")}${c(260,450,50,"#7cbb6c")}`;
-for(let i=0;i<46;i++){const x=(i*173)%1600,y=850+(i*59)%140;s+=c(x,y,7,i%2?"#fff":"#e4574c")+c(x,y,2.5,"#ffd34d")}
-return s+"</svg>"}
-document.body.insertAdjacentHTML("afterbegin",`<div class="bg">${scene()}</div>`);
+  /* 全螢幕風景背景 */
+  .bg {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+  }
+  .bg svg {
+    width: 100%;
+    height: 100%;
+    display: block;
+    object-fit: cover;
+  }
 
-t.innerHTML=R("一上國語樂園");
-[["拍拍手","👏"],["這是誰的","🧸"],["秋千","🌳"],["大個子，小個子","🐸"],["比一比","📏"],["小路","🌼"]].forEach(([n,i],k)=>{const a=el("a","btn",`<em>${i}</em><span>${R("一二三四五六"[k]+"、"+n)}</span><small>▶ 出發</small>`);a.href="c1a0"+(k+1)+".html";g.append(a)});
-</script></body></html>
+  /* 注音排版：放大加粗，低年級好讀 */
+  .nw { white-space: nowrap; }
+  .c {
+    display: inline-flex;
+    align-items: center;
+    white-space: nowrap;
+  }
+  .z {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    font-size: 0.44em;
+    line-height: 1.05;
+    width: 1.08em;
+    margin: 0 0.44em 0 0.08em;
+    color: #3a2f22;
+    font-weight: 700;
+  }
+  .z b {
+    font-weight: 700;
+    display: block;
+    height: 1.02em;
+    position: relative;
+  }
+  .z .d {
+    height: 0.42em;
+    line-height: 0.42em;
+    font-size: 1.15em;
+  }
+  .z i {
+    font-style: normal;
+    font-weight: 700;
+    position: absolute;
+    left: 0.8em;
+    top: -0.12em;
+    font-size: 1.3em;
+    line-height: 1;
+    color: #c23b2b;
+  }
+
+  /* 標題 */
+  h1.title-frame {
+    position: fixed;
+    left: 50%;
+    top: max(12px, 2vh);
+    transform: translateX(-50%);
+    z-index: 10;
+    margin: 0;
+    padding: 0.24em 0.9em;
+    font-size: clamp(28px, 5.2vmin, 54px);
+    background: rgba(255, 252, 244, 0.92);
+    backdrop-filter: blur(6px);
+    border: 3px solid #c99d66;
+    border-radius: 999px;
+    box-shadow: 0 8px 24px rgba(55, 78, 68, 0.2), inset 0 0 0 2px rgba(255, 255, 255, 0.85);
+    white-space: nowrap;
+    letter-spacing: 0.06em;
+    color: #3d3124;
+  }
+
+  /* 課別選單容器 */
+  nav#g {
+    position: fixed;
+    inset: 0;
+    z-index: 5;
+    pointer-events: none;
+  }
+
+  /* 大字體課別按鈕 */
+  nav a.btn {
+    pointer-events: auto;
+    position: fixed;
+    display: flex;
+    align-items: center;
+    gap: 0.38em;
+    padding: 0.38em 0.82em 0.38em 0.58em;
+    font-size: clamp(24px, 4.3vmin, 44px);
+    font-weight: 700;
+    color: #2f2418;
+    background: rgba(255, 252, 242, 0.95);
+    border: 3.5px solid #d4a359;
+    border-radius: 999px;
+    text-decoration: none;
+    box-shadow:
+      0 8px 20px rgba(20, 45, 70, 0.26),
+      0 4px 0 #a87d3e,
+      inset 0 2px 0 rgba(255, 255, 255, 0.95);
+    transition: transform 0.2s cubic-bezier(0.2, 0.8, 0.2, 1), background-color 0.25s, box-shadow 0.2s;
+  }
+  nav a.btn:hover, nav a.btn:focus-visible {
+    transform: translateY(-4px) scale(1.04);
+    box-shadow: 0 12px 26px rgba(20, 45, 70, 0.32), 0 6px 0 #a87d3e;
+    outline: none;
+  }
+  nav a.btn:active {
+    transform: translateY(2px) scale(0.99);
+    box-shadow: 0 4px 10px rgba(20, 45, 70, 0.25), 0 2px 0 #a87d3e;
+  }
+  nav a.btn em {
+    font-style: normal;
+    font-size: 1.35em;
+    line-height: 1;
+    flex-shrink: 0;
+  }
+  nav a.btn span.label {
+    white-space: nowrap;
+    line-height: 1.15;
+  }
+
+  /* 剛剛練習標記 */
+  nav a.btn.last {
+    background: linear-gradient(180deg, #e7f9ee, #d0f2de);
+    border-color: #4aa374;
+    box-shadow: 0 0 0 5px rgba(132, 224, 173, 0.55), 0 8px 20px rgba(20, 45, 70, 0.25), 0 4px 0 #347a55;
+  }
+  nav a.btn small {
+    position: absolute;
+    right: 0.7em;
+    bottom: calc(100% - 0.36em);
+    font-size: 0.55em;
+    font-weight: 700;
+    color: #1f6b45;
+    background: #fffdf6;
+    border: 2px solid #4aa374;
+    border-radius: 999px;
+    padding: 0.08em 0.55em;
+    white-space: nowrap;
+    box-shadow: 0 3px 8px rgba(0, 0, 0, 0.16);
+  }
+  nav a.btn small:empty { display: none; }
+
+  nav a.btn:nth-child(1):hover { background: #ffe8ec; border-color: #e06d85; }
+  nav a.btn:nth-child(2):hover { background: #fff0d6; border-color: #de9b43; }
+  nav a.btn:nth-child(3):hover { background: #e6f6dc; border-color: #69a84a; }
+  nav a.btn:nth-child(4):hover { background: #ddf4f7; border-color: #4a9cb0; }
+  nav a.btn:nth-child(5):hover { background: #e2eeff; border-color: #5b82d6; }
+  nav a.btn:nth-child(6):hover { background: #ffe9f0; border-color: #e35d78; }
+
+  /* 橫向螢幕（桌機/平板）：左右交錯排列，完全避開大樹鞦韆（約 x:22%~32%, y:45%~68%）與中央小路 */
+  @media (orientation: landscape) {
+    nav a.btn:nth-child(1) { left: 2vw;  top: 15vh; }
+    nav a.btn:nth-child(2) { right: 2vw; top: 19vh; }
+    nav a.btn:nth-child(3) { left: 2vw;  top: 72vh; }
+    nav a.btn:nth-child(4) { right: 2vw; top: 44vh; }
+    nav a.btn:nth-child(5) { left: 19vw; top: 83vh; }
+    nav a.btn:nth-child(6) { right: 2vw; top: 76vh; }
+  }
+
+  /* 直向螢幕（手機） */
+  @media (orientation: portrait) {
+    h1.title-frame {
+      font-size: clamp(26px, 7.6vw, 44px);
+      top: max(10px, 2vh);
+    }
+    nav#g {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      gap: clamp(12px, 2.2vh, 22px);
+      padding: 12vh 4vw 4vh;
+    }
+    nav a.btn {
+      position: relative !important;
+      left: auto !important;
+      right: auto !important;
+      top: auto !important;
+      width: min(94vw, 450px);
+      justify-content: flex-start;
+      font-size: clamp(24px, 6.6vw, 36px);
+      padding: 0.36em 0.72em;
+    }
+  }
+
+  /* 動態效果 */
+  .drift { animation: drift 26s ease-in-out infinite alternate; }
+  @keyframes drift {
+    from { transform: translateX(-45px); }
+    to { transform: translateX(65px); }
+  }
+  .sway {
+    transform-box: fill-box;
+    transform-origin: center top;
+    animation: sway 3.2s ease-in-out infinite alternate;
+  }
+  @keyframes sway {
+    from { transform: rotate(-8deg); }
+    to { transform: rotate(8deg); }
+  }
+  .fly {
+    position: fixed;
+    left: 0;
+    top: 0;
+    z-index: 3;
+    pointer-events: none;
+    width: clamp(36px, 6vmin, 68px);
+    animation: fly linear infinite;
+  }
+  .fly svg {
+    display: block;
+    width: 100%;
+    overflow: visible;
+    animation: bob 3s ease-in-out infinite alternate;
+  }
+  .wing {
+    transform-box: fill-box;
+    animation: flap 0.45s ease-in-out infinite alternate;
+  }
+  .wing.l { transform-origin: right center; }
+  .wing.r { transform-origin: left center; }
+  .wing.u { transform-origin: center bottom; }
+  @keyframes flap { from { transform: scaleX(1); } to { transform: scaleX(0.35); } }
+  @keyframes bob { from { transform: translateY(-12px) rotate(-5deg); } to { transform: translateY(12px) rotate(5deg); } }
+  @keyframes fly {
+    from { transform: translate(-12vw, var(--y)); }
+    50% { transform: translate(50vw, calc(var(--y) - 6vh)); }
+    to { transform: translate(108vw, var(--y)); }
+  }
+</style>
+</head>
+<body>
+  <div class="bg" id="bg"></div>
+  <h1 class="title-frame" id="t"></h1>
+  <nav id="g"></nav>
+
+<script>
+// 注音字典
+const D = {"一":"ㄧ","三":"ㄙㄢ","上":"ㄕㄤˋ","下":"ㄒㄧㄚˋ","不":"ㄅㄨˋ","並":"ㄅㄧㄥˋ","中":"ㄓㄨㄥ","主":"ㄓㄨˇ","之":"ㄓ","也":"ㄧㄝˇ","乾":"ㄍㄢ","了":"˙ㄌㄜ","事":"ㄕˋ","二":"ㄦˋ","互":"ㄏㄨˋ","五":"ㄨˇ","亮":"ㄌㄧㄤˋ","人":"ㄖㄣˊ","什":"ㄕㄣˊ","仔":"ㄗˇ","他":"ㄊㄚ","以":"ㄧˇ","件":"ㄐㄧㄢˋ","休":"ㄒㄧㄡ","估":"ㄍㄨ","位":"ㄨㄟˋ","住":"ㄓㄨˋ","你":"ㄋㄧˇ","併":"ㄅㄧㄥˋ","來":"ㄌㄞˊ","例":"ㄌㄧˋ","依":"ㄧ","個":"ㄍㄜˋ","們":"˙ㄇㄣ","倒":"ㄉㄠˇ","做":"ㄗㄨㄛˋ","停":"ㄊㄧㄥˊ","備":"ㄅㄟˋ","像":"ㄒㄧㄤˋ","先":"ㄒㄧㄢ","克":"ㄎㄜˋ","入":"ㄖㄨˋ","內":"ㄋㄟˋ","兩":"ㄌㄧㄤˇ","公":"ㄍㄨㄥ","六":"ㄌㄧㄡˋ","共":"ㄍㄨㄥˋ","再":"ㄗㄞˋ","冒":"ㄇㄠˋ","出":"ㄔㄨ","分":"ㄈㄣ","切":"ㄑㄧㄝˋ","列":"ㄌㄧㄝˋ","判":"ㄆㄢˋ","別":"ㄅㄧㄝˊ","到":"ㄉㄠˋ","刷":"ㄕㄨㄚ","前":"ㄑㄧㄢˊ","剛":"ㄍㄤ","創":"ㄔㄨㄤˋ","加":"ㄐㄧㄚ","助":"ㄓㄨˋ","動":"ㄉㄨㄥˋ","化":"ㄏㄨㄚˋ","千":"ㄑㄧㄢ","卡":"ㄎㄚˇ","原":"ㄩㄢˊ","去":"ㄑㄩˋ","又":"ㄧㄡˋ","友":"ㄧㄡˇ","取":"ㄑㄩˇ","口":"ㄎㄡˇ","句":"ㄐㄩˋ","只":"ㄓˇ","叫":"ㄐㄧㄠˋ","可":"ㄎㄜˇ","右":"ㄧㄡˋ","吃":"ㄔ","合":"ㄏㄜˊ","同":"ㄊㄨㄥˊ","名":"ㄇㄧㄥˊ","向":"ㄒㄧㄤˋ","吧":"˙ㄅㄚ","含":"ㄏㄢˊ","吵":"ㄔㄠˇ","吹":"ㄔㄨㄟ","和":"ㄏㄢˋ","哇":"ㄨㄚ","哥":"ㄍㄜ","哪":"ㄋㄚˇ","唱":"ㄔㄤˋ","唸":"ㄋㄧㄢˋ","問":"ㄨㄣˋ","喔":"ㄛ","喜":"ㄒㄧˇ","喝":"ㄏㄜ","單":"ㄉㄢ","嘆":"ㄊㄢˋ","嘴":"ㄗㄨㄟˇ","四":"ㄙˋ","回":"ㄏㄨㄟˊ","因":"ㄧㄣ","困":"ㄎㄨㄣˋ","國":"ㄍㄨㄛˊ","園":"ㄩㄢˊ","圖":"ㄊㄨˊ","土":"ㄊㄨˇ","在":"ㄗㄞˋ","地":"ㄉㄧˋ","坐":"ㄗㄨㄛˋ","型":"ㄒㄧㄥˊ","基":"ㄐㄧ","填":"ㄊㄧㄢˊ","境":"ㄐㄧㄥˋ","多":"ㄉㄨㄛ","大":"ㄉㄚˋ","天":"ㄊㄧㄢ","太":"ㄊㄞˋ","奶":"ㄋㄞˇ","她":"ㄊㄚ","好":"ㄏㄠˇ","妹":"ㄇㄟˋ","始":"ㄕˇ","姐":"ㄐㄧㄝˇ","媽":"ㄇㄚ","子":"˙ㄗ","字":"ㄗˋ","學":"ㄒㄩㄝˊ","它":"ㄊㄚ","安":"ㄢ","完":"ㄨㄢˊ","定":"ㄉㄧㄥˋ","家":"ㄐㄧㄚ","容":"ㄖㄨㄥˊ","寫":"ㄒㄧㄝˇ","對":"ㄉㄨㄟˋ","小":"ㄒㄧㄠˇ","少":"ㄕㄠˇ","就":"ㄐㄧㄡˋ","層":"ㄘㄥˊ","山":"ㄕㄢ","左":"ㄗㄨㄛˇ","己":"ㄐㄧˇ","巴":"ㄅㄚ","師":"ㄕ","帶":"ㄉㄞˋ","常":"ㄔㄤˊ","帽":"ㄇㄠˋ","幫":"ㄅㄤ","年":"ㄋㄧㄢˊ","幾":"ㄐㄧˇ","床":"ㄔㄨㄤˊ","序":"ㄒㄩˋ","座":"ㄗㄨㄛˋ","式":"ㄕˋ","引":"ㄧㄣˇ","弟":"ㄉㄧˋ","彎":"ㄨㄢ","彳":"ㄔˋ","很":"ㄏㄣˇ","後":"ㄏㄡˋ","得":"˙ㄉㄜ","從":"ㄘㄨㄥˊ","忘":"ㄨㄤˋ","忙":"ㄇㄤˊ","快":"ㄎㄨㄞˋ","怎":"ㄗㄣˇ","怕":"ㄆㄚˋ","思":"ㄙ","恆":"ㄏㄥˊ","息":"ㄒㄧˊ","情":"ㄑㄧㄥˊ","想":"ㄒㄧㄤˇ","愈":"ㄩˋ","意":"ㄧˋ","愛":"ㄞˋ","慢":"ㄇㄢˋ","懂":"ㄉㄨㄥˇ","成":"ㄔㄥˊ","我":"ㄨㄛˇ","或":"ㄏㄨㄛˋ","戰":"ㄓㄢˋ","所":"ㄙㄨㄛˇ","手":"ㄕㄡˇ","才":"ㄘㄞˊ","打":"ㄉㄚˇ","扶":"ㄈㄨˊ","找":"ㄓㄠˇ","把":"ㄅㄚˇ","抓":"ㄓㄨㄚ","折":"ㄓㄜˊ","拍":"ㄆㄞ","指":"ㄓˇ","按":"ㄢˋ","挑":"ㄊㄧㄠˇ","捺":"ㄋㄚˋ","掃":"ㄙㄠˇ","排":"ㄆㄞˊ","接":"ㄐㄧㄝ","推":"ㄊㄨㄟ","提":"ㄊㄧˊ","換":"ㄏㄨㄢˋ","摺":"ㄓㄜˊ","撇":"ㄆㄧㄝˇ","撿":"ㄐㄧㄢˇ","擇":"ㄗㄜˊ","據":"ㄐㄩˋ","改":"ㄍㄞˇ","放":"ㄈㄤˋ","故":"ㄍㄨˋ","散":"ㄙㄢˋ","整":"ㄓㄥˇ","數":"ㄕㄨˋ","文":"ㄨㄣˊ","新":"ㄒㄧㄣ","斷":"ㄉㄨㄢˋ","方":"ㄈㄤ","旁":"ㄆㄤˊ","旗":"ㄑㄧˊ","旨":"ㄓˇ","早":"ㄗㄠˇ","明":"ㄇㄧㄥˊ","星":"ㄒㄧㄥ","是":"ㄕˋ","時":"ㄕˊ","景":"ㄐㄧㄥˇ","曲":"ㄑㄩ","更":"ㄍㄥˋ","書":"ㄕㄨ","最":"ㄗㄨㄟˋ","會":"ㄏㄨㄟˋ","月":"ㄩㄝˋ","有":"ㄧㄡˇ","朋":"ㄆㄥˊ","服":"ㄈㄨˊ","期":"ㄑㄧˊ","木":"ㄇㄨˋ","本":"ㄅㄣˇ","朵":"ㄉㄨㄛˇ","東":"ㄉㄨㄥ","板":"ㄅㄢˇ","果":"ㄍㄨㄛˇ","某":"ㄇㄡˇ","校":"ㄒㄧㄠˋ","格":"ㄍㄜˊ","案":"ㄢˋ","桌":"ㄓㄨㄛ","棒":"ㄅㄤˋ","植":"ㄓˊ","楚":"ㄔㄨˇ","樂":"ㄌㄜˋ","標":"ㄅㄧㄠ","樣":"ㄧㄤˋ","樹":"ㄕㄨˋ","橫":"ㄏㄥˊ","次":"ㄘˋ","歌":"ㄍㄜ","歡":"ㄏㄨㄢ","止":"ㄓˇ","正":"ㄓㄥˋ","步":"ㄅㄨˋ","段":"ㄉㄨㄢˋ","殼":"ㄎㄜˊ","每":"ㄇㄟˇ","比":"ㄅㄧˇ","水":"ㄕㄨㄟˇ","汁":"ㄓ","沒":"ㄇㄟˊ","河":"ㄏㄜˊ","法":"ㄈㄚˇ","注":"ㄓㄨˋ","洗":"ㄒㄧˇ","淡":"ㄉㄢˋ","淨":"ㄐㄧㄥˋ","清":"ㄑㄧㄥ","準":"ㄓㄨㄣˇ","滿":"ㄇㄢˇ","漂":"ㄆㄧㄠˋ","為":"ㄨㄟˋ","照":"ㄓㄠˋ","爬":"ㄆㄚˊ","爸":"ㄅㄚˋ","片":"ㄆㄧㄢˋ","版":"ㄅㄢˇ","牙":"ㄧㄚˊ","牛":"ㄋㄧㄡˊ","牠":"ㄊㄚ","物":"ㄨˋ","玩":"ㄨㄢˊ","現":"ㄒㄧㄢˋ","理":"ㄌㄧˇ","瓢":"ㄆㄧㄠˊ","瓣":"ㄅㄢˋ","甜":"ㄊㄧㄢˊ","生":"ㄕㄥ","用":"ㄩㄥˋ","由":"ㄧㄡˊ","畫":"ㄏㄨㄚˋ","異":"ㄧˋ","當":"ㄉㄤ","疊":"ㄉㄧㄝˊ","發":"ㄈㄚ","白":"ㄅㄞˊ","的":"˙ㄉㄜ","目":"ㄇㄨˋ","直":"ㄓˊ","相":"ㄒㄧㄤ","看":"ㄎㄢˋ","短":"ㄉㄨㄢˇ","石":"ㄕˊ","破":"ㄆㄛˋ","碗":"ㄨㄢˇ","確":"ㄑㄩㄝˋ","示":"ㄕˋ","秋":"ㄑㄧㄡ","稱":"ㄔㄥ","窕":"ㄊㄧㄠˇ","章":"ㄓㄤ","端":"ㄉㄨㄢ","笑":"ㄒㄧㄠˋ","符":"ㄈㄨˊ","第":"ㄉㄧˋ","筆":"ㄅㄧˇ","答":"ㄉㄚˊ","篇":"ㄆㄧㄢ","糸":"ㄇㄧˋ","紅":"ㄏㄨㄥˊ","級":"ㄐㄧˊ","細":"ㄒㄧˋ","給":"ㄍㄟˇ","網":"ㄨㄤˇ","練":"ㄌㄧㄢˋ","繪":"ㄏㄨㄟˋ","缺":"ㄑㄩㄝ","置":"ㄓˋ","習":"ㄒㄧˊ","老":"ㄌㄠˇ","聞":"ㄨㄣˊ","聲":"ㄕㄥ","聽":"ㄊㄧㄥ","能":"ㄋㄥˊ","腳":"ㄐㄧㄠˇ","臉":"ㄌㄧㄢˇ","自":"ㄗˋ","與":"ㄩˇ","興":"ㄒㄧㄥˋ","舌":"ㄕㄜˊ","舒":"ㄕㄨ","船":"ㄔㄨㄢˊ","色":"ㄙㄜˋ","艸":"ㄘㄠˇ","花":"ㄏㄨㄚ","草":"ㄘㄠˇ","落":"ㄌㄨㄛˋ","葉":"ㄧㄝˋ","著":"˙ㄓㄜ","蘋":"ㄆㄧㄥˊ","處":"ㄔㄨˋ","號":"ㄏㄠˋ","蛇":"ㄕㄜˊ","蝸":"ㄍㄨㄚ","螞":"ㄇㄚˇ","蟲":"ㄔㄨㄥˊ","蟻":"ㄧˇ","衣":"ㄧ","表":"ㄅㄧㄠˇ","被":"ㄅㄟˋ","裡":"ㄌㄧˇ","西":"ㄒㄧ","要":"ㄧㄠˋ","見":"ㄐㄧㄢˋ","解":"ㄐㄧㄝˇ","言":"ㄧㄢˊ","訊":"ㄒㄩㄣˋ","訝":"ㄧㄚˋ","評":"ㄆㄧㄥˊ","詞":"ㄘˊ","試":"ㄕˋ","詮":"ㄑㄩㄢˊ","話":"ㄏㄨㄚˋ","認":"ㄖㄣˋ","語":"ㄩˇ","說":"ㄕㄨㄛ","誰":"ㄕㄟˊ","課":"ㄎㄜˋ","調":"ㄉㄧㄠˋ","請":"ㄑㄧㄥˇ","論":"ㄌㄨㄣˋ","謂":"ㄨㄟˋ","講":"ㄐㄧㄤˇ","識":"ㄕˋ","讀":"ㄉㄨˊ","變":"ㄅㄧㄢˋ","讓":"ㄖㄤˋ","豎":"ㄕㄨˋ","貓":"ㄇㄠ","走":"ㄗㄡˇ","起":"ㄑㄧˇ","足":"ㄗㄨˊ","跌":"ㄉㄧㄝˊ","跑":"ㄆㄠˇ","路":"ㄌㄨˋ","蹲":"ㄉㄨㄣ","車":"ㄔㄜ","較":"ㄐㄧㄠˋ","輕":"ㄑㄧㄥ","輛":"ㄌㄧㄤˋ","近":"ㄐㄧㄣˋ","逗":"ㄉㄡˋ","這":"ㄓㄜˋ","通":"ㄊㄨㄥ","造":"ㄗㄠˋ","進":"ㄐㄧㄣˋ","過":"ㄍㄨㄛˋ","遠":"ㄩㄢˇ","適":"ㄕˋ","選":"ㄒㄩㄢˇ","還":"ㄏㄞˊ","邊":"ㄅㄧㄢ","邑":"ㄧˋ","那":"ㄋㄚˋ","部":"ㄅㄨˋ","都":"ㄉㄡ","配":"ㄆㄟˋ","釋":"ㄕˋ","重":"ㄔㄨㄥˊ","量":"ㄌㄧㄤˊ","鈕":"ㄋㄧㄡˇ","鉤":"ㄍㄡ","錄":"ㄌㄨˋ","錯":"ㄘㄨㄛˋ","長":"ㄔㄤˊ","門":"ㄇㄣˊ","開":"ㄎㄞ","間":"ㄐㄧㄢ","閱":"ㄩㄝˋ","關":"ㄍㄨㄢ","陽":"ㄧㄤˊ","隻":"ㄓ","難":"ㄋㄢˊ","雨":"ㄩˇ","雪":"ㄒㄩㄝˇ","雲":"ㄩㄣˊ","需":"ㄒㄩ","靠":"ㄎㄠˋ","面":"ㄇㄧㄢˋ","音":"ㄧㄣ","頁":"ㄧㄝˋ","順":"ㄕㄨㄣˋ","頓":"ㄉㄨㄣˋ","頭":"ㄊㄡˊ","題":"ㄊㄧˊ","顏":"ㄧㄢˊ","風":"ㄈㄥ","飛":"ㄈㄟ","餐":"ㄘㄢ","首":"ㄕㄡˇ","香":"ㄒㄧㄤ","馬":"ㄇㄚˇ","驚":"ㄐㄧㄥ","骨":"ㄍㄨ","高":"ㄍㄠ","麥":"ㄇㄞˋ","麼":"˙ㄇㄜ","黃":"ㄏㄨㄤˊ","黑":"ㄏㄟ","點":"ㄉㄧㄢˇ","鼻":"ㄅㄧˊ"};
+const TN = h => (D[h] || "").match(/[ˊˇˋ˙]/)?.[0] || "";
+function zy(z) {
+  const t = (z.match(/[ˊˇˋ]/) || [""])[0];
+  const a = [...z.replace(/[˙ˊˇˋ]/g, "")];
+  return `<span class="z">${z[0] == "˙" ? '<b class="d">˙</b>' : ""}${a.map((s, i) => `<b>${s == "ㄧ" ? "一" : s}${i == a.length - 1 && t ? `<i>${t}</i>` : ""}</b>`).join("")}</span>`;
+}
+function read(h, p, n) {
+  let z = D[h];
+  const t = TN(n);
+  if (h == "一" && n && D[n] && p != "第" && !"上二、".includes(n)) z = (t == "ˋ" || n == "個") ? "ㄧˊ" : "ㄧˋ";
+  if (h == "不" && t == "ˋ") z = "ㄅㄨˊ";
+  if (h == "個") z = (n == "子" || n == "別" || (n == "人" && !/[一兩幾哪這那每\d]/.test(p || ""))) || !p ? "ㄍㄜˋ" : "˙ㄍㄜ";
+  if (h == "法" && n == "子") z = "ㄈㄚˊ";
+  if (h == "西" && p == "東") z = "˙ㄒㄧ";
+  if (h == "量" && (p == "數" || n == "詞")) z = "ㄌㄧㄤˋ";
+  if (h == "服" && (p == "衣" || p == "舒")) z = "˙ㄈㄨ";
+  if (h == "思" && p == "意") z = "˙ㄙ";
+  if (h == "息" && p == "休") z = "˙ㄒㄧ";
+  if (h == "情" && p == "事") z = "˙ㄑㄧㄥ";
+  if (h == "頭" && "骨石舌".includes(p || " ")) z = "˙ㄊㄡ";
+  if ("爸媽哥姐弟妹星".includes(h) && p == h) z = "˙" + z.replace(/[ˊˇˋ]/, "");
+  return z;
+}
+function R(s) {
+  return s.replace(/([「（]*)([\u3400-\u9fff])(?:\[([^\]]+)\])?([，。！？：、」）]*)/g, (m, a, h, z, b, i) => {
+    const k = i + a.length;
+    if (z == "-") return `<span class="nw">${a}${h}${b}</span>`;
+    z = z || read(h, s[k - 1], s[k + 1]);
+    const c = z ? `<span class="c">${h}${zy(z)}</span>` : h;
+    return a || b ? `<span class="nw">${a}${c}${b}</span>` : c;
+  });
+}
+
+function el(t, c, h) {
+  const e = document.createElement(t);
+  if (c) e.className = c;
+  if (h != null) e.innerHTML = h;
+  return e;
+}
+
+// 繪製自然真實感的野花（含彎曲花莖、成對葉片、柔和層次花瓣）
+function drawFlower(x, y, sz, isRed, rot = 0) {
+  const petalOuter = isRed ? "#e34a5f" : "#ffffff";
+  const petalInner = isRed ? "#f26b7c" : "#fffdf7";
+  const strokeColor = isRed ? "#b83244" : "#d8d4c5";
+  const centerColor = isRed ? "#f5c23b" : "#f0b429";
+  const stemColor = "#4e8c42";
+  const leafColor = "#5ba34a";
+  const leafLight = "#76bf5e";
+
+  const lean = ((rot % 15) - 7) * 0.14;
+  const stemH = sz * 1.45;
+  const stemAndLeaves = `
+    <path d="M0 ${stemH.toFixed(1)} Q${(lean * sz).toFixed(1)} ${(stemH * 0.5).toFixed(1)} 0 0"
+          fill="none" stroke="${stemColor}" stroke-width="${Math.max(1.2, sz * 0.16).toFixed(1)}" stroke-linecap="round"/>
+    <path d="M0 ${(stemH * 0.72).toFixed(1)} Q${(-sz * 1.05).toFixed(1)} ${(stemH * 0.55).toFixed(1)} ${(-sz * 1.25).toFixed(1)} ${(stemH * 0.22).toFixed(1)} Q${(-sz * 0.45).toFixed(1)} ${(stemH * 0.35).toFixed(1)} 0 ${(stemH * 0.72).toFixed(1)} Z"
+          fill="${leafColor}"/>
+    <path d="M0 ${(stemH * 0.58).toFixed(1)} Q${(sz * 1.0).toFixed(1)} ${(stemH * 0.42).toFixed(1)} ${(sz * 1.18).toFixed(1)} ${(stemH * 0.12).toFixed(1)} Q${(sz * 0.42).toFixed(1)} ${(stemH * 0.28).toFixed(1)} 0 ${(stemH * 0.58).toFixed(1)} Z"
+          fill="${leafLight}"/>
+  `;
+
+  const petals = [0, 72, 144, 216, 288].map((a, idx) => {
+    const rScale = idx % 2 === 0 ? 1 : 0.92;
+    return `<ellipse cx="0" cy="${(-sz * 0.56).toFixed(1)}" rx="${(sz * 0.36 * rScale).toFixed(1)}" ry="${(sz * 0.52 * rScale).toFixed(1)}" fill="${idx % 2 === 0 ? petalOuter : petalInner}" stroke="${strokeColor}" stroke-width="${(sz * 0.06).toFixed(1)}" transform="rotate(${a})"/>`;
+  }).join("");
+
+  return `<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)})">
+    ${stemAndLeaves}
+    <g transform="rotate(${rot}) scale(1 0.86)">
+      ${petals}
+      <circle cx="0" cy="0" r="${(sz * 0.3).toFixed(1)}" fill="${centerColor}"/>
+      <circle cx="0" cy="0" r="${(sz * 0.14).toFixed(1)}" fill="#8a621c" opacity="0.45"/>
+    </g>
+  </g>`;
+}
+
+// 繪製一叢自然的路邊野草葉
+function drawGrassTuft(x, y, sz, seed = 0) {
+  const c1 = seed % 2 === 0 ? "#4a6b38" : "#557840";
+  const c2 = "#668a4b";
+  return `<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)})" fill="none" stroke-linecap="round">
+    <path d="M0 0 Q${(-sz * 0.7).toFixed(1)} ${(-sz * 0.9).toFixed(1)} ${(-sz * 1.1).toFixed(1)} ${(-sz * 1.7).toFixed(1)}" stroke="${c1}" stroke-width="${Math.max(1.2, sz * 0.18).toFixed(1)}"/>
+    <path d="M0 0 Q${(-sz * 0.15).toFixed(1)} ${(-sz * 1.1).toFixed(1)} ${(-sz * 0.25).toFixed(1)} ${(-sz * 2.1).toFixed(1)}" stroke="${c2}" stroke-width="${Math.max(1.2, sz * 0.16).toFixed(1)}"/>
+    <path d="M0 0 Q${(sz * 0.55).toFixed(1)} ${(-sz * 0.95).toFixed(1)} ${(sz * 0.95).toFixed(1)} ${(-sz * 1.6).toFixed(1)}" stroke="${c1}" stroke-width="${Math.max(1.2, sz * 0.18).toFixed(1)}"/>
+    <path d="M0 0 Q${(sz * 0.9).toFixed(1)} ${(-sz * 0.55).toFixed(1)} ${(sz * 1.4).toFixed(1)} ${(-sz * 1.0).toFixed(1)}" stroke="${c2}" stroke-width="${Math.max(1.1, sz * 0.14).toFixed(1)}"/>
+  </g>`;
+}
+
+// 自然風景繪畫背景
+function scenicLandscape() {
+  const W = 1600, H = 900;
+  let roadFlowers = "";
+
+  const bezier = (t, p0, p1, p2, p3) => {
+    const u = 1 - t;
+    return [
+      u * u * u * p0[0] + 3 * u * u * t * p1[0] + 3 * u * t * t * p2[0] + t * t * t * p3[0],
+      u * u * u * p0[1] + 3 * u * u * t * p1[1] + 3 * u * t * t * p2[1] + t * t * t * p3[1]
+    ];
+  };
+
+  const leftPath = [[770, 426], [726, 502], [622, 572], [636, 675]];
+  const leftPath2 = [[636, 675], [648, 762], [560, 832], [512, 900]];
+  const rightPath = [[830, 426], [874, 502], [978, 572], [964, 675]];
+  const rightPath2 = [[964, 675], [952, 762], [1040, 832], [1088, 900]];
+
+  const samplePath = (c1, c2, steps) => {
+    const pts = [];
+    for (let i = 0; i <= steps; i++) pts.push(bezier(i / steps, ...c1));
+    for (let i = 1; i <= steps; i++) pts.push(bezier(i / steps, ...c2));
+    return pts;
+  };
+
+  const roadLeftPts = samplePath(leftPath, leftPath2, 18);
+  const roadRightPts = samplePath(rightPath, rightPath2, 18);
+
+  let seed = 2026;
+  const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+
+  const buildSide = (pts, side) => {
+    let out = "";
+    pts.forEach(([x, y], i) => {
+      const t = (y - 426) / 474;
+      const baseSz = 4.2 + t * 11.8;
+
+      const jitterX = (rnd() - 0.5) * (18 + t * 42);
+      const jitterY = (rnd() - 0.5) * (8 + t * 22);
+      const clusterX = x + side * (4 + rnd() * (18 + t * 28)) + jitterX * 0.45;
+      const clusterY = y + jitterY;
+
+      const tuftCount = 1 + Math.floor(rnd() * 3);
+      for (let g = 0; g < tuftCount; g++) {
+        const gx = clusterX + side * (rnd() * 26 * (0.4 + t)) + (rnd() - 0.5) * 18;
+        const gy = clusterY + (rnd() - 0.3) * 14;
+        const gSz = baseSz * (0.6 + rnd() * 0.55);
+        out += drawGrassTuft(gx, gy, gSz, i + g);
+      }
+
+      const flowerCount = 2 + Math.floor(rnd() * 5);
+      for (let f = 0; f < flowerCount; f++) {
+        const spreadOut = rnd() < 0.28 ? rnd() * (28 + t * 68) : rnd() * (16 + t * 32);
+        const fx = x + side * (spreadOut - 4 + t * 6) + (rnd() - 0.5) * 16;
+        const fy = y + (rnd() - 0.65) * (16 + t * 36);
+        const fSz = baseSz * (0.62 + rnd() * 0.62);
+        const isRed = rnd() > 0.48;
+        const rot = rnd() * 360;
+        out += drawFlower(fx, fy, fSz, isRed, rot);
+      }
+    });
+    return out;
+  };
+
+  roadFlowers += buildSide(roadLeftPts, -1);
+  roadFlowers += buildSide(roadRightPts, 1);
+
+  const extraFlowers = [
+    [790, 442, 5.0, true, 12], [816, 445, 5.0, false, 45],
+    [774, 470, 6.0, false, 28], [835, 472, 6.0, true, 63],
+    [705, 625, 8.8, true, 18], [905, 625, 8.8, false, 52],
+    [665, 765, 11.8, false, 35], [945, 765, 11.8, true, 75],
+    [350, 660, 7.5, false, 15], [395, 680, 6.5, true, 40],
+    [1210, 695, 7.8, true, 22], [1165, 720, 6.8, false, 55]
+  ];
+  extraFlowers.forEach(([x, y, sz, isRed, rot]) => {
+    roadFlowers += drawFlower(x, y, sz, isRed, rot);
+  });
+
+  return `
+  <svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+    <defs>
+      <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#58b0ed"/>
+        <stop offset="48%" stop-color="#98d4f7"/>
+        <stop offset="82%" stop-color="#d8f1fa"/>
+        <stop offset="100%" stop-color="#fffbe8"/>
+      </linearGradient>
+      <linearGradient id="mtnFar" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#7faec9"/>
+        <stop offset="100%" stop-color="#c2e0e8"/>
+      </linearGradient>
+      <linearGradient id="mtnMid" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#69b06e"/>
+        <stop offset="100%" stop-color="#a2d694"/>
+      </linearGradient>
+      <linearGradient id="lake" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#63b8cf"/>
+        <stop offset="100%" stop-color="#9adbe0"/>
+      </linearGradient>
+      <linearGradient id="meadowBack" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#b4e07e"/>
+        <stop offset="100%" stop-color="#87c962"/>
+      </linearGradient>
+      <linearGradient id="meadow" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#a3d96b"/>
+        <stop offset="55%" stop-color="#6ebd52"/>
+        <stop offset="100%" stop-color="#4e9e41"/>
+      </linearGradient>
+      <linearGradient id="road" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#f7edd0"/>
+        <stop offset="50%" stop-color="#edd9a8"/>
+        <stop offset="100%" stop-color="#e3c88d"/>
+      </linearGradient>
+      <radialGradient id="sunGlow" cx="50%" cy="50%" r="50%">
+        <stop offset="0%" stop-color="#fff9d6" stop-opacity="0.95"/>
+        <stop offset="45%" stop-color="#ffea9c" stop-opacity="0.48"/>
+        <stop offset="100%" stop-color="#ffea9c" stop-opacity="0"/>
+      </radialGradient>
+      <filter id="softBlur"><feGaussianBlur stdDeviation="2"/></filter>
+    </defs>
+
+    <!-- 1. 晴朗天空與陽光光暈 -->
+    <rect width="${W}" height="480" fill="url(#sky)"/>
+    <circle cx="1290" cy="145" r="210" fill="url(#sunGlow)"/>
+    <circle cx="1290" cy="145" r="46" fill="#fff9db" opacity="0.92"/>
+
+    <!-- 飄動的積雨雲 -->
+    <g class="drift" opacity="0.95">
+      <g transform="translate(260 155)">
+        <ellipse cx="-65" cy="24" rx="58" ry="30" fill="#dbebf2"/>
+        <ellipse cx="45" cy="28" rx="68" ry="32" fill="#dbebf2"/>
+        <circle cx="-55" cy="6" r="44" fill="#ffffff"/>
+        <circle cx="-5" cy="-22" r="58" fill="#ffffff"/>
+        <circle cx="52" cy="0" r="48" fill="#ffffff"/>
+        <circle cx="92" cy="18" r="34" fill="#ffffff"/>
+      </g>
+    </g>
+    <g class="drift" style="animation-duration:36s; animation-delay:-16s" opacity="0.92">
+      <g transform="translate(990 120)">
+        <ellipse cx="-48" cy="20" rx="52" ry="26" fill="#e1eff5"/>
+        <ellipse cx="42" cy="22" rx="58" ry="26" fill="#e1eff5"/>
+        <circle cx="-42" cy="2" r="38" fill="#ffffff"/>
+        <circle cx="8" cy="-20" r="50" fill="#ffffff"/>
+        <circle cx="56" cy="4" r="40" fill="#ffffff"/>
+      </g>
+    </g>
+
+    <!-- 2. 柔和水彩遠山與中景翠綠山丘 -->
+    <path d="M0 430 Q180 280 390 350 T820 265 T1260 330 T1600 290 V460 H0 Z" fill="url(#mtnFar)"/>
+    <path d="M740 286 L820 265 L895 292 Q855 305 820 290 Q785 308 740 286 Z" fill="#f7fbff" opacity="0.82"/>
+    <path d="M0 435 Q280 335 610 405 T1180 365 T1600 395 V500 H0 Z" fill="url(#mtnMid)"/>
+
+    <!-- 3. 柔和湖水倒影與小帆船 -->
+    <rect x="0" y="400" width="${W}" height="90" fill="url(#lake)"/>
+    <ellipse cx="800" cy="416" rx="220" ry="6" fill="#ffffff" opacity="0.38"/>
+    <ellipse cx="420" cy="426" rx="130" ry="4" fill="#ffffff" opacity="0.3"/>
+    <g transform="translate(650 412)">
+      <path d="M-16 0 L16 0 L11 7 L-11 7 Z" fill="#a86442"/>
+      <path d="M0 -2 L0 -24 L13 -4 Z" fill="#fffaf0"/>
+      <path d="M-2 -4 L-2 -18 L-11 -4 Z" fill="#ffe6a8"/>
+    </g>
+    <g transform="translate(1060 408) scale(0.75)">
+      <path d="M-16 0 L16 0 L11 7 L-11 7 Z" fill="#8f5436"/>
+      <path d="M0 -2 L0 -24 L13 -4 Z" fill="#ffffff"/>
+    </g>
+
+    <!-- 遠方山坡小樹群，增加層次與豐富度 -->
+    <g opacity="0.9">
+      <g transform="translate(610 422)"><rect x="-2" y="-12" width="4" height="14" fill="#6b4a32"/><path d="M0 -34 L-12 -10 L12 -10 Z" fill="#4f9452"/></g>
+      <g transform="translate(632 424)"><rect x="-2" y="-10" width="4" height="12" fill="#6b4a32"/><path d="M0 -28 L-10 -8 L10 -8 Z" fill="#62ab60"/></g>
+      <g transform="translate(990 420)"><rect x="-2" y="-12" width="4" height="14" fill="#6b4a32"/><path d="M0 -34 L-12 -10 L12 -10 Z" fill="#4f9452"/></g>
+      <g transform="translate(1014 422)"><rect x="-2" y="-9" width="4" height="11" fill="#6b4a32"/><path d="M0 -26 L-9 -7 L9 -7 Z" fill="#62ab60"/></g>
+    </g>
+
+    <!-- 4. 層疊手繪大草原與木柵欄 -->
+    <path d="M0 445 Q380 395 790 432 T1600 418 V900 H0 Z" fill="url(#meadowBack)"/>
+    <path d="M0 480 Q460 445 860 495 T1600 470 V900 H0 Z" fill="url(#meadow)"/>
+    <!-- 小木屋旁的溫馨木柵欄 -->
+    <g stroke="#b88b58" stroke-width="5" stroke-linecap="round">
+      <line x1="1150" y1="452" x2="1270" y2="448"/>
+      <line x1="1150" y1="466" x2="1270" y2="462"/>
+      <line x1="1162" y1="440" x2="1162" y2="478"/>
+      <line x1="1196" y1="439" x2="1196" y2="477"/>
+      <line x1="1230" y1="438" x2="1230" y2="476"/>
+      <line x1="1264" y1="437" x2="1264" y2="475"/>
+    </g>
+
+    <!-- 5. 第六課「小路」 -->
+    <path d="M770 426 C726 502, 622 572, 636 675 C648 762, 560 832, 512 900 L1088 900 C1040 832, 952 762, 964 675 C978 572, 874 502, 830 426 Z"
+          fill="url(#road)" stroke="#d9be89" stroke-width="4" filter="url(#softBlur)" opacity="0.35"/>
+    <path d="M770 426 C726 502, 622 572, 636 675 C648 762, 560 832, 512 900 L1088 900 C1040 832, 952 762, 964 675 C978 572, 874 502, 830 426 Z"
+          fill="url(#road)" stroke="#d9be89" stroke-width="3"/>
+
+    ${roadFlowers}
+
+    <g transform="translate(800 662)">
+      <ellipse cx="-2" cy="84" rx="34" ry="9" fill="#a88c56" opacity="0.38"/>
+      <path d="M-24 -26 Q-52 -4 -58 26 Q-44 22 -30 8 Q-36 30 -24 44 Q-12 22 0 18 Q18 28 24 38 Q30 18 22 -8 Z" fill="#4d3222"/>
+      <path d="M-8 46 Q-14 64 -20 79" fill="none" stroke="#f7d3ba" stroke-width="8.5" stroke-linecap="round"/>
+      <path d="M10 46 Q14 64 16 80" fill="none" stroke="#f7d3ba" stroke-width="8.5" stroke-linecap="round"/>
+      <path d="M-27 80 Q-20 74 -12 79 Q-14 86 -26 84 Z" fill="#9c4238"/>
+      <path d="M9 81 Q16 75 24 80 Q22 87 10 85 Z" fill="#9c4238"/>
+      <path d="M-15 6 L15 6 L28 50 Q0 58 -28 50 Z" fill="#fff7ea" stroke="#d99a7e" stroke-width="2" stroke-linejoin="round"/>
+      <path d="M-22 32 Q0 38 22 32 L28 50 Q0 58 -28 50 Z" fill="#f58a99"/>
+      <circle cx="-10" cy="43" r="2.2" fill="#fff7ea"/>
+      <circle cx="8" cy="46" r="2.2" fill="#fff7ea"/>
+      <circle cx="0" cy="39" r="2" fill="#fff7ea"/>
+      <line x1="-10" y1="8" x2="18" y2="34" stroke="#8a5a36" stroke-width="2.5"/>
+      <rect x="12" y="30" width="16" height="14" rx="4" fill="#a66f43" stroke="#6e4423" stroke-width="1.5"/>
+      <path d="M-15 11 Q-34 18 -38 2" fill="none" stroke="#f7d3ba" stroke-width="7.5" stroke-linecap="round"/>
+      <path d="M15 11 Q28 24 22 36" fill="none" stroke="#f7d3ba" stroke-width="7.5" stroke-linecap="round"/>
+      <g transform="translate(-38 -2)">
+        <circle cx="0" cy="-5" r="3.2" fill="#fff"/>
+        <circle cx="5" cy="-1" r="3.2" fill="#fff"/>
+        <circle cx="3" cy="4" r="3.2" fill="#fff"/>
+        <circle cx="-3" cy="4" r="3.2" fill="#fff"/>
+        <circle cx="-5" cy="-1" r="3.2" fill="#fff"/>
+        <circle r="2.4" fill="#f7c948"/>
+      </g>
+      <g transform="rotate(-4)">
+        <circle cx="0" cy="-18" r="23" fill="#f9dcc4" stroke="#d9b092" stroke-width="1.8"/>
+        <path d="M-23 -18 Q-12 -40 4 -38 Q18 -36 23 -18 Q12 -28 2 -20 Q-10 -30 -23 -18 Z" fill="#4d3222"/>
+        <ellipse cx="-8" cy="-14" rx="2.6" ry="3.4" fill="#2e2018"/>
+        <ellipse cx="9" cy="-14" rx="2.6" ry="3.4" fill="#2e2018"/>
+        <circle cx="-7" cy="-15.2" r="1" fill="#fff"/>
+        <circle cx="10" cy="-15.2" r="1" fill="#fff"/>
+        <ellipse cx="-14" cy="-9" rx="4.5" ry="2.6" fill="#f5a2b3" opacity="0.6"/>
+        <ellipse cx="14" cy="-9" rx="4.5" ry="2.6" fill="#f5a2b3" opacity="0.6"/>
+        <path d="M-5 -7 Q1 -2 6 -7" fill="none" stroke="#9e4d3f" stroke-width="2" stroke-linecap="round"/>
+        <ellipse cx="0" cy="-31" rx="38" ry="10" fill="#f2d694" stroke="#c9a459" stroke-width="2"/>
+        <path d="M-21 -31 Q-20 -52 0 -52 Q20 -52 21 -31 Z" fill="#f7e0a8" stroke="#c9a459" stroke-width="2"/>
+        <path d="M-20 -34 Q0 -29 20 -34" fill="none" stroke="#e0586e" stroke-width="6"/>
+        <path d="M-19 -33 Q-38 -28 -48 -18 Q-36 -20 -26 -28" fill="#e0586e"/>
+      </g>
+    </g>
+    <!-- 8. 第三課「秋千」：左側吉卜力大橡樹與鞦韆（往右內移一點，完全避開左側按鈕） -->
+    <g transform="translate(345 485)">
+      <path d="M-22 105 Q-8 15 -14 -92 L16 -92 Q10 15 26 105 Z" fill="#7a5438"/>
+      <path d="M10 -48 Q62 -72 115 -60" fill="none" stroke="#7a5438" stroke-width="13" stroke-linecap="round"/>
+      <g class="sway" transform="translate(86 -58)">
+        <line x1="-14" y1="0" x2="-14" y2="90" stroke="#5e3e28" stroke-width="3.5"/>
+        <line x1="14" y1="0" x2="14" y2="90" stroke="#5e3e28" stroke-width="3.5"/>
+        <rect x="-22" y="88" width="44" height="9" rx="4.5" fill="#e6b067" stroke="#784f24" stroke-width="2"/>
+      </g>
+      <circle cx="-42" cy="-112" r="62" fill="#4f8f4f"/>
+      <circle cx="28" cy="-128" r="70" fill="#64a85a"/>
+      <circle cx="86" cy="-102" r="54" fill="#7cc26b"/>
+      <circle cx="-6" cy="-165" r="56" fill="#90cf76"/>
+    </g>
+
+    <g transform="translate(1330 432)">
+      <rect x="-50" y="-26" width="100" height="62" rx="6" fill="#fff6e3" stroke="#8f6b47" stroke-width="3.5"/>
+      <path d="M-66 -22 L0 -76 L66 -22 Z" fill="#cf6a55" stroke="#853b2c" stroke-width="3.5" stroke-linejoin="round"/>
+      <rect x="-13" y="5" width="26" height="31" rx="4" fill="#8f603c"/>
+      <rect x="-38" y="-9" width="17" height="17" rx="3" fill="#a8d8e8" stroke="#6c4d32" stroke-width="2"/>
+      <rect x="21" y="-9" width="17" height="17" rx="3" fill="#a8d8e8" stroke="#6c4d32" stroke-width="2"/>
+    </g>
+    <!-- 10. 第五課「比一比」：大樹與小樹 -->
+    <g transform="translate(525 446)">
+      <rect x="-7" y="-30" width="14" height="34" fill="#7a5438"/>
+      <ellipse cx="0" cy="-76" rx="32" ry="52" fill="#4e8c4e"/>
+      <g transform="translate(50 4)">
+        <rect x="-4" y="-16" width="8" height="18" fill="#7a5438"/>
+        <circle cx="0" cy="-26" r="18" fill="#73b567"/>
+      </g>
+    </g>
+
+    <g transform="translate(1240 600)">
+      <ellipse cx="0" cy="14" rx="42" ry="15" fill="#4d8f4f" opacity="0.85"/>
+      <ellipse cx="-14" cy="4" rx="19" ry="12" fill="#73b567" stroke="#3c733e" stroke-width="2"/>
+      <circle cx="-21" cy="-6" r="5.5" fill="#fff"/><circle cx="-21" cy="-6" r="2.5" fill="#2b2118"/>
+      <circle cx="-6" cy="-6" r="5.5" fill="#fff"/><circle cx="-6" cy="-6" r="2.5" fill="#2b2118"/>
+      <g transform="translate(22 10) scale(0.62)">
+        <ellipse cx="0" cy="0" rx="19" ry="12" fill="#8fd17d" stroke="#3c733e" stroke-width="2"/>
+        <circle cx="-8" cy="-10" r="5.5" fill="#fff"/><circle cx="-8" cy="-10" r="2.5" fill="#2b2118"/>
+        <circle cx="8" cy="-10" r="5.5" fill="#fff"/><circle cx="8" cy="-10" r="2.5" fill="#2b2118"/>
+      </g>
+    </g>
+  </svg>`;
+}
+
+document.getElementById("bg").innerHTML = scenicLandscape();
+
+// 飛舞的小生物
+const fly = (body, y, sec, delay) => {
+  const d = document.createElement("div");
+  d.className = "fly";
+  d.setAttribute("aria-hidden", "true");
+  d.style.cssText = `--y:${y}vh;animation-duration:${sec}s;animation-delay:-${delay}s`;
+  d.innerHTML = `<svg viewBox="0 0 80 60">${body}</svg>`;
+  document.body.append(d);
+};
+const butterfly = (a, b) => `<g class="wing l"><ellipse cx="25" cy="22" rx="16" ry="17" fill="${a}"/><ellipse cx="29" cy="43" rx="11" ry="11" fill="${b}"/></g><g class="wing r"><ellipse cx="55" cy="22" rx="16" ry="17" fill="${a}"/><ellipse cx="51" cy="43" rx="11" ry="11" fill="${b}"/></g><rect x="37" y="14" width="6" height="38" rx="3" fill="#6b4a32"/><path d="M39 15q-3-10-10-11M41 15q3-10 10-11" fill="none" stroke="#6b4a32" stroke-width="2"/>`;
+const bird = `<path d="M10 28L24 34L10 42z" fill="#3f7fb5"/><ellipse cx="40" cy="34" rx="22" ry="15" fill="#5fa3d9"/><circle cx="57" cy="24" r="12" fill="#5fa3d9"/><path d="M67 22l12 4l-12 5z" fill="#f2a23a"/><circle cx="60" cy="22" r="2.6" fill="#263238"/><path class="wing u" d="M28 32q8-28 26-2z" fill="#3f7fb5"/>`;
+
+fly(butterfly("#ff9ac1", "#ffc2da"), 68, 32, 3);
+fly(butterfly("#ffb938", "#ffd98a"), 20, 42, 20);
+fly(bird, 11, 35, 9);
+
+// 標題與六課選單
+const t = document.getElementById("t");
+const g = document.getElementById("g");
+t.innerHTML = R("一上國語樂園");
+
+const lessons = [
+  ["拍拍手", "👏"],
+  ["這是誰的", "🧸"],
+  ["秋千", "🌳"],
+  ["大個子，小個子", "🐸"],
+  ["比一比", "📏"],
+  ["小路", "🌼"]
+];
+
+lessons.forEach(([n, i], k) => {
+  const a = el("a", "btn", `<em>${i}</em><span class="label">${R("一二三四五六"[k] + "、" + n)}</span><small></small>`);
+  a.href = "c1a0" + (k + 1) + ".html";
+  g.append(a);
+});
+
+// 記住剛剛練習的課
+function mark(n) {
+  [...g.children].forEach((a, i) => {
+    const on = i + 1 == n;
+    a.classList.toggle("last", on);
+    a.querySelector("small").innerHTML = on ? "⭐ " + R("剛剛練習") : "";
+  });
+}
+const saved = () => { try { return +localStorage.getItem("c1aLast") || 0; } catch (e) { return 0; } };
+[...g.children].forEach((a, i) => a.addEventListener("click", () => {
+  try { localStorage.setItem("c1aLast", i + 1); } catch (e) {}
+  mark(i + 1);
+}));
+addEventListener("pageshow", () => {
+  const n = saved();
+  if (n) mark(n);
+});
+</script>
+</body>
+</html>
